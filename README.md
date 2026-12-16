@@ -1,1 +1,219 @@
-# Vodka-android
+# VODKA-ANDROID
+
+Nghiên cứu Xbox Runtime native cho Android (ARM64). Nhánh Android độc lập, dựa trên mã nguồn [VODKA](https://github.com/skuza-oss/vodka) của skuza.
+
+**Trạng thái hiện tại:** Giai đoạn 1 (audit mã nguồn) đã xong. Repo này **chưa có mã Android**. Chưa có bất kỳ tuyên bố tương thích game nào, vì chưa có kiểm thử thực tế.
+
+## Mục lục
+
+1. [Tính năng của VODKA (bản Windows gốc)](#1-tính-năng-của-vodka-bản-windows-gốc)
+2. [Tính năng dự kiến của VODKA-ANDROID](#2-tính-năng-dự-kiến-của-vodka-android-chưa-triển-khai)
+3. [Kết quả audit giai đoạn 1](#3-kết-quả-audit-giai-đoạn-1)
+4. [Lộ trình](#4-lộ-trình)
+5. [Bản quyền và an toàn](#5-bản-quyền-và-an-toàn)
+6. [Nguồn tham khảo](#6-nguồn-tham-khảo)
+
+---
+
+## 1. Tính năng của VODKA (bản Windows gốc)
+
+Danh sách này được dịch sang tiếng Việt từ ảnh chụp giao diện launcher (v0.5.5 và v0.7.0) và CHANGELOG công khai của VODKA (đến v0.7.6). Đây là tính năng của **bản Windows gốc**, không phải của bản Android. Bản dịch là sơ bộ, từng tính năng chưa được kiểm chứng lại.
+
+VODKA là lớp tương thích D3D12 cho Xbox Series trên Windows, kèm launcher desktop. Nó không mô phỏng phần cứng console: game chạy native trên CPU x86-64, các lời gọi hệ thống được HLE, lệnh GPU và shader của console được dịch sang Direct3D 12.
+
+### 1.1 Thanh điều hướng launcher
+
+| Tên gốc | Tiếng Việt | Chức năng |
+| --- | --- | --- |
+| Play | Chơi | Màn hình chính, cài đặt nhanh, nút chạy game |
+| PC Setup | Thiết lập PC | Kiểm tra máy, thư mục game, pagefile, gói shader |
+| Settings | Cài đặt | Toàn bộ cài đặt đồ họa, điều khiển, đường dẫn |
+| Mods | Mod | Quản lý mod native, plugin và script |
+| Runtimes | Thư viện chạy | Tải và xác minh runtime (DLSS, FSR, XeSS...) |
+| Console | Bảng điều khiển | Xem log chạy |
+| Join Fluxer | Tham gia Fluxer | Liên kết cộng đồng VODKA |
+| Support VODKA | Ủng hộ VODKA | Liên kết Ko-fi |
+| Check updates | Kiểm tra cập nhật | Cập nhật launcher và runtime |
+
+Thanh dưới cùng hiện trạng thái ("Sẵn sàng chơi"), nút **Chuẩn bị Shader** (Prepare Shaders) và nút **Chơi** (Play). Mọi thay đổi trong cài đặt nhanh được **lưu tự động**.
+
+Bản launcher cũ (v0.5.5) có các mục: Trang chủ, Đồ họa & DLSS 5, Điều khiển & FOV, Mods & Save, Hệ thống & GPU. Trang chủ có các nút **Dựng Shader** và **Tự nhận cấu hình**, cùng bốn ô bấm nhanh: card đồ họa, Auto FG / MFG một chạm, DLSS 5 Neural, Mods & Cache.
+
+### 1.2 Cài đặt nhanh (Quick Settings)
+
+| Tên gốc | Tiếng Việt | Lựa chọn / mô tả |
+| --- | --- | --- |
+| Console profile | Cấu hình console | **Series S**: dùng ít VRAM hơn. **Series X**: nhiều chi tiết hơn |
+| Resolution | Độ phân giải | Kích thước cửa sổ game. Mặc định 1920×1080 (Series S) |
+| Upscaler | Nâng độ phân giải | Auto, Game Default (TAAU), DLSS, FSR, XeSS. Chế độ Quality (ví dụ 1280×720 nội bộ) |
+| Frame generation | Tạo khung hình | Tắt, 2×, 3×, 4×. Bộ tạo: Auto, DLSS, FSR, XeSS |
+| FPS cap | Giới hạn FPS | Auto, 20, 30, 40, 60 |
+| MFG-Unlocker | Mở khóa MFG | Mở khóa DLSS Frame Generation cho RTX 20/30/40 |
+| All settings | Tất cả cài đặt | Mở trang cài đặt đầy đủ |
+
+Dòng trạng thái cho biết GPU và VRAM, thư mục game đang dùng, và số runtime đã xác minh (ví dụ "5/5 runtime đã xác minh").
+
+### 1.3 Đồ họa và hiệu năng
+
+- **Nâng độ phân giải:** DLSS (Super Resolution, Ray Reconstruction, DLAA), FSR, XeSS 3.0.2, hoặc bộ TAAU mặc định của game. Có các mức như Quality và Performance.
+- **Tạo khung hình 2×/3×/4×:** DLSS, FSR, XeSS. XeSS Frame Generation chỉ đến 2× trên card NVIDIA/AMD, 3×/4× cần Intel Arc.
+- **Reflex 2 Frame Warp** (thử nghiệm, tắt mặc định): dự đoán camera, ghép với DLSS Frame Generation, chỉnh được tầm warp (1.0°–4.0°).
+- **DLSS 5 Neural Rendering** (thử nghiệm, tắt mặc định): tốn thêm FPS và VRAM.
+- **Ray tracing phần cứng.**
+- **HDR:** độ sáng đỉnh (400–4000 nit), mức đen, độ sáng, độ sáng HUD (80–500 nit).
+- **Độ phân giải đặc biệt:** 16:10 và ultrawide (ví dụ 3440×1440, 5120×2160), tự áp dụng bản vá ultrawide.
+- **Hiển thị:** VSync, cho phép tearing, giới hạn FPS.
+- **Thế giới:** thanh trượt tầm nhìn xa, mật độ đám đông, mật độ giao thông. Chỉnh FOV góc nhìn thứ nhất.
+- **Giảm giật và rút ngắn khởi động:** Warm Pipeline Manifest (khởi động lại khoảng 10 giây khi đã có cache), cache shader và pipeline, Chuẩn bị Shader ba chế độ (Full / Balanced / Fast), ẩn banner "đang biên dịch pipeline", ngân sách cache texture, streaming texture, DirectStorage.
+- **Hướng dẫn VRAM:** ước lượng mức vừa VRAM, nhãn "Experimental" / "Heavy VRAM" trên từng tùy chọn, nút **Trim to fit** một chạm kèm Hoàn tác.
+- **Cảnh báo hiệu năng tự động** (Perf Alerts, Auto / Luôn bật / Tắt) và dòng **Limiter** cho biết đang nghẽn ở FPS cap, GPU, CPU, VRAM/RAM hay đang biên dịch shader.
+- **Overlay trong game:** F9 xem hiệu năng, F10 mở cài đặt trực tiếp (Picture, HDR & FX), F11 tắt cảnh báo.
+- **GPU hỗ trợ:** NVIDIA RTX là mục tiêu chính. Radeon (RDNA) ở mức thử nghiệm. Linux qua Proton hoặc Wine ở mức thử nghiệm.
+
+### 1.4 Điều khiển
+
+- Bàn phím, chuột và tay cầm. Cài đặt phím riêng, kiểm tra phím trùng.
+- **DualSense:** trigger thích ứng và rung haptic. Chọn nguồn đầu vào PlayStation: Auto, Native hoặc SDL.
+- Mô phỏng LT/RT bằng bàn phím, chỉnh độc lập.
+- Camera chuột mượt hơn nhờ luồng raw input riêng.
+- Phím tắt tay cầm (View + Menu) mở menu F10.
+- Chỉnh độ rung và cường độ haptic, nhả phím tự động khi mất focus.
+
+### 1.5 Mod và Save
+
+- Quản lý mod native, plugin và script ASI. Kiểm tra xung đột thư mục, tắt từng mod riêng.
+- Nhập save kèm xem trước slot, tự sao lưu trước khi nhập, khôi phục từ bản sao lưu.
+- Ghi save ở luồng nền để game không giật. Chỉ báo thành công khi file đã ghi xong.
+
+### 1.6 Hệ thống, PC Setup và Runtime
+
+- **Kiểm tra PC:** file thực thi của game, thư mục game, pagefile trên nhiều ổ, nút sửa pagefile.
+- **Gói shader:** kiểm tra toàn vẹn bằng SHA-256, phát hiện và xóa shader lạ chỉ một chạm.
+- **Get Runtimes (tải runtime):** cài một chạm DLSS, FSR, XeSS, Reflex 2 Frame Warp và các runtime khác. Mỗi file được xác minh SHA-256.
+- **Cập nhật:** launcher ghi đủ file rồi mới thay, tự khôi phục nếu lỗi. Có thể **quay về bản ổn định trước** trong mục Game & Paths.
+- **Chẩn đoán:** lọc log, hướng dẫn khắc phục ngay trên trang Chơi sau khi crash, báo cáo đã ẩn thông tin riêng, gợi ý khi đoán nguyên nhân (ví dụ lỗi đọc file nén lặp lại).
+
+### 1.7 Launcher
+
+- Giao diện **13 ngôn ngữ**, trong đó có tiếng Ả Rập bố cục phải sang trái. Chọn riêng ngôn ngữ launcher và ngôn ngữ game.
+- Thiết lập lần đầu có hướng dẫn: kiểm tra thư mục, nhập save, chuẩn bị shader.
+- Tìm kiếm trong Cài đặt, tự thu nhỏ launcher khi đang chơi, nhớ vị trí cửa sổ, tạo shortcut Quick Play trên desktop.
+
+---
+
+## 2. Tính năng dự kiến của VODKA-ANDROID (chưa triển khai)
+
+Toàn bộ mục này là **kế hoạch**. Chưa có mã, chưa build, chưa kiểm thử. Ứng dụng sẽ không hiển thị nút hay tính năng giả.
+
+### 2.1 Ứng dụng Android (Kotlin, Jetpack Compose, NDK, Rust, JNI, CMake)
+
+| # | Màn hình | Tên gốc | Trạng thái |
+| --- | --- | --- | --- |
+| 1 | Trang chủ | Home Dashboard | Chưa triển khai |
+| 2 | Thông tin thiết bị | Device Information | Chưa triển khai |
+| 3 | Dò GPU | GPU Detector | Chưa triển khai |
+| 4 | Kiểm tra Vulkan | Vulkan Inspector | Chưa triển khai |
+| 5 | Bộ dịch CPU | CPU Translator | Chưa triển khai |
+| 6 | Quản lý Runtime | Runtime Manager | Chưa triển khai |
+| 7 | Trung tâm tương thích | Compatibility Center | Chưa triển khai |
+| 8 | Thư viện game | Game Library | Chưa triển khai |
+| 9 | Giám sát hiệu năng | Performance Monitor | Chưa triển khai |
+| 10 | Cài đặt | Settings | Chưa triển khai |
+
+Phong cách: giao diện tối, hiện đại, có biểu đồ hiệu năng và trạng thái hoạt động rõ ràng.
+
+### 2.2 Bộ dò phần cứng (xuất báo cáo JSON)
+
+- **CPU:** kiến trúc, ABI, số nhân, tính năng CPU, tần số (nếu truy xuất được), hỗ trợ 64-bit.
+- **RAM:** tổng RAM, RAM khả dụng, memory class của ứng dụng, ngân sách bộ nhớ cho runtime.
+- **GPU:** tên GPU, Vendor ID, Device ID, phiên bản driver, phiên bản Vulkan, extension và feature được hỗ trợ, queue đồ họa, memory heap, kích thước ảnh tối đa.
+- **Nhiệt:** trạng thái nhiệt, headroom nhiệt (nếu hệ thống hỗ trợ), dấu hiệu giảm xung CPU/GPU.
+
+Không đánh giá khả năng chạy game chỉ dựa trên tên GPU, dung lượng RAM hay phiên bản Vulkan.
+
+### 2.3 Phân loại thiết bị
+
+Ba hạng: **Cấu hình thấp** (Low-End), **Tầm trung** (Mid-Range), **Cao cấp** (High-End). Tiêu chí: CPU, GPU, RAM, Vulkan, độ ổn định driver, ngân sách bộ nhớ, hiệu năng nhiệt, hiệu năng bền vững.
+
+Bốn trạng thái xác minh, tách bạch nhau:
+
+1. Thiết bị đạt yêu cầu chạy ứng dụng.
+2. Thiết bị có thể chạy runtime thử nghiệm.
+3. Thiết bị đã vượt qua bài kiểm thử game.
+4. Thiết bị chưa được kiểm chứng.
+
+Không đưa ra FPS dự đoán khi chưa có benchmark đáng tin cậy.
+
+### 2.4 Các module lõi (nghiên cứu)
+
+| Module | Nội dung nghiên cứu |
+| --- | --- |
+| Bộ dịch CPU | Giải mã x86-64, sinh mã ARM64, dịch nhị phân động (DBT), ánh xạ thanh ghi, dịch truy cập bộ nhớ, xử lý ngoại lệ, đồng bộ luồng, tương thích SIMD, bộ nhớ đệm JIT |
+| Tương thích runtime Xbox | Nạp PE32+, ánh xạ file thực thi, phân giải import DLL, tương thích API Xbox, mô phỏng API kernel, quản lý bộ nhớ, hệ thống file, luồng, đồng bộ, đầu vào, âm thanh |
+| Backend GPU | Lớp chuyển đổi D3D12 sang Vulkan: dịch lệnh, tài nguyên, descriptor heap, trạng thái pipeline, shader, đồng bộ, định dạng texture, render target, ngân sách bộ nhớ GPU |
+| Quản lý bộ nhớ Android | Bộ nhớ ảo, memory mapping, bảo vệ trang, shared memory, cấp phát buffer GPU, ngân sách bộ nhớ, cache, xử lý thiếu RAM, giám sát áp lực bộ nhớ |
+| Âm thanh | AAudio hoặc AudioTrack, quản lý buffer, đổi sample rate, đồng bộ âm thanh |
+| Đầu vào | Màn hình cảm ứng, tay cầm Bluetooth/USB, ánh xạ gamepad, bàn phím, chuột |
+
+Vulkan không thay thế trực tiếp D3D12, nên backend GPU phải là một lớp chuyển đổi tương thích có kiểm soát. Điện thoại cũng không có VRAM riêng như PC.
+
+Với mỗi API của runtime Xbox, tình trạng được phân thành: đã triển khai, đang nghiên cứu, chưa hỗ trợ, cần kiểm thử.
+
+---
+
+## 3. Kết quả audit giai đoạn 1
+
+Audit dựa trên CHANGELOG của VODKA (v0.7.6) và `Cargo.toml` của larp (dòng mã mà VODKA fork ra), vì không clone được repo gốc lúc audit. Danh sách crate và mức tái dùng là **suy luận, chưa kiểm chứng trực tiếp** từ mã.
+
+Các trở ngại lớn nhất, xếp theo mức chặn:
+
+1. **RAM.** Changelog ghi nhận RAM resident đỉnh khoảng 18–22 GiB trong một lần chạy chẩn đoán sơ bộ trên PC. Điện thoại 8–16 GB phải chia cho cả hệ điều hành.
+2. **CPU.** Game là x86-64 chạy native trên Windows, nên ARM64 cần dịch nhị phân. Tự viết DBT là việc nhiều năm. Cần đánh giá các giải pháp có sẵn (FEX-Emu, Box64) trước.
+3. **GPU.** Phụ thuộc Enhanced Barriers, ray tracing, DirectStorage và khoảng 107 nghìn pipeline. Driver di động khó đáp ứng cả bộ này.
+4. **Thành phần chỉ có trên NVIDIA** (Streamline, NGX/DLSS-G, Reflex, driver cache) không có trên Android. FSR có thể dùng.
+5. **Mã chỉ có trên x86** (XMA FFT, sao chép bộ nhớ bằng AVX2) cần chuyển sang NEON hoặc bản portable.
+6. **Bản quyền.** Bản fork phải giữ GPL-3.0-or-later. Dữ liệu thử nghiệm phải là dữ liệu bạn có quyền dùng.
+
+Khả năng tái dùng (suy luận từ tên crate):
+
+- Tái dùng được: `larp-pe`, `larp-loader`, `larp-core`, `larp-formats`.
+- Phải viết lại lớp hệ điều hành: `larp-hle` (dùng nhiều Win32: SEH, VirtualQuery, WaitOnAddress, MMCSS).
+- Giữ front-end, thêm back-end SPIR-V: `larp-shader`.
+- Viết lại sang Vulkan: `larp-gpu`.
+- Phụ thuộc DBT: `larp-game`.
+- Thay thế bằng Jetpack Compose: launcher Tauri/WebView2.
+
+---
+
+## 4. Lộ trình
+
+| Giai đoạn | Nội dung | Trạng thái |
+| --- | --- | --- |
+| 1 | Audit mã nguồn | Hoàn thành (một phần, xem mục 3) |
+| 2 | Nền tảng Android: project, Gradle, NDK/CMake, Rust, cầu JNI, APK ARM64 | Chưa bắt đầu |
+| 3 | Dò phần cứng: CPU, RAM, GPU, Vulkan, nhiệt, báo cáo JSON | Chưa bắt đầu |
+| 4 | Nền tảng runtime: tái dùng mã Rust phù hợp, quản lý bộ nhớ, trừu tượng hóa loader, log và chẩn đoán | Chưa bắt đầu |
+| 5 | Dịch CPU: decoder, backend ARM64, ánh xạ thanh ghi, JIT, unit test | Chưa bắt đầu |
+| 6 | Tương thích Xbox: PE loader, import, HLE, luồng, bộ nhớ | Chưa bắt đầu |
+| 7 | Backend Vulkan: tài nguyên, lệnh, shader, pipeline | Chưa bắt đầu |
+| 8 | Tương thích game: bộ test, kiểm thử từng API, đánh giá hiệu năng | Chưa bắt đầu |
+| 9 | Tối ưu: CPU, GPU, bộ nhớ, nhiệt, pin | Chưa bắt đầu |
+| 10 | Phát hành: hoàn thiện UI, kiểm tra bảo mật, kiểm thử nhiều thiết bị, GitHub Release, tài liệu cài đặt | Chưa bắt đầu |
+
+Sau giai đoạn 3 sẽ có một **cổng khả thi**: đo ngân sách RAM và thử nghiệm dịch CPU trên máy thật. Chỉ đầu tư tiếp giai đoạn 5–7 nếu qua cổng này.
+
+---
+
+## 5. Bản quyền và an toàn
+
+- Mã nguồn VODKA/larp theo giấy phép **GPL-3.0-or-later**, nên nhánh Android cũng phải giữ giấy phép này.
+- Repo này **không chứa game, tài sản game hay firmware**, và sẽ không bao giờ chứa.
+- Chỉ kiểm thử với dữ liệu game mà người dùng có quyền sử dụng.
+- Không hướng dẫn vượt DRM hay phá cơ chế bảo vệ bản quyền.
+- Không bịa kết quả benchmark. Không tuyên bố tương thích game khi chưa kiểm chứng.
+- Đây là dự án nghiên cứu, không liên kết hay được chứng thực bởi Microsoft hoặc nhà phát hành game nào.
+
+## 6. Nguồn tham khảo
+
+- [VODKA (skuza-oss)](https://github.com/skuza-oss/vodka) và [CHANGELOG](https://raw.githubusercontent.com/skuza-oss/vodka/master/CHANGELOG.md)
+- [larp (LarpCity)](https://github.com/larpcity/larp), nguồn gốc của VODKA
