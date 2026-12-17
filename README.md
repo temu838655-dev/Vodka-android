@@ -2,7 +2,7 @@
 
 Nghiên cứu Xbox Runtime native cho Android (ARM64). Nhánh Android độc lập, dựa trên mã nguồn [VODKA](https://github.com/skuza-oss/vodka) của skuza.
 
-**Trạng thái hiện tại:** Giai đoạn 1 (audit) làm một phần. Giai đoạn 2–3 (nền tảng Android và dò phần cứng) **đã viết mã nhưng chưa được build hay chạy**: xem [mục 5](#5-build-và-kiểm-chứng). Ứng dụng hiện chỉ đo và báo cáo phần cứng. Nó **không chạy được game nào** và không có bất kỳ tuyên bố tương thích game nào, vì chưa có kiểm thử thực tế.
+**Trạng thái hiện tại:** Giai đoạn 1 (audit) làm một phần. Giai đoạn 2–3 (nền tảng Android và dò phần cứng) đã viết mã và **build thành công trên GitHub Actions** (biên dịch, unit test, APK debug), nhưng **chưa được chạy trên máy thật**: xem [mục 5](#5-build-và-kiểm-chứng). Ứng dụng hiện chỉ đo và báo cáo phần cứng. Nó **không chạy được game nào** và không có bất kỳ tuyên bố tương thích game nào, vì chưa có kiểm thử thực tế.
 
 ## Mục lục
 
@@ -104,26 +104,26 @@ Dòng trạng thái cho biết GPU và VRAM, thư mục game đang dùng, và s�
 
 ## 2. Tính năng của VODKA-ANDROID (dự kiến và hiện trạng)
 
-Mục này là **kế hoạch ban đầu**. Cột trạng thái cho biết phần nào đã có mã. "Đã viết mã" nghĩa là có mã trong repo, **chưa** có nghĩa là đã build hay chạy được. Ứng dụng không hiển thị nút hay tính năng giả: màn hình chưa triển khai nói rõ là chưa triển khai.
+Mục này là **kế hoạch ban đầu**. Cột trạng thái cho biết phần nào đã có mã. "Đã build trên CI" nghĩa là GitHub Actions biên dịch được và test qua, **chưa** có nghĩa là đã chạy đúng trên điện thoại. Ứng dụng không hiển thị nút hay tính năng giả: màn hình chưa triển khai nói rõ là chưa triển khai.
 
 ### 2.1 Ứng dụng Android (Kotlin, Jetpack Compose, NDK, Rust, JNI, CMake)
 
 | # | Màn hình | Tên gốc | Trạng thái |
 | --- | --- | --- | --- |
-| 1 | Trang chủ | Home Dashboard | Đã viết mã, chưa build |
-| 2 | Thông tin thiết bị | Device Information | Đã viết mã, chưa build |
-| 3 | Dò GPU | GPU Detector | Đã viết mã, chưa build |
-| 4 | Kiểm tra Vulkan | Vulkan Inspector | Đã viết mã, chưa build |
+| 1 | Trang chủ | Home Dashboard | Đã build trên CI, chưa chạy trên máy thật |
+| 2 | Thông tin thiết bị | Device Information | Đã build trên CI, chưa chạy trên máy thật |
+| 3 | Dò GPU | GPU Detector | Đã build trên CI, chưa chạy trên máy thật |
+| 4 | Kiểm tra Vulkan | Vulkan Inspector | Đã build trên CI, chưa chạy trên máy thật |
 | 5 | Bộ dịch CPU | CPU Translator | Chỉ có màn hình thông tin; bộ dịch **chưa triển khai** |
 | 6 | Quản lý Runtime | Runtime Manager | Chỉ có màn hình trạng thái; runtime **chưa triển khai** |
-| 7 | Trung tâm tương thích | Compatibility Center | Đã viết mã, chưa build (phân loại phần cứng, không có kết quả game) |
-| 8 | Thư viện game | Game Library | Đã viết mã, chưa build (chỉ ghi nhớ thư mục bạn chọn, không nhận diện game) |
-| 9 | Giám sát hiệu năng | Performance Monitor | Đã viết mã, chưa build (số đo hệ thống, không phải benchmark game) |
-| 10 | Cài đặt | Settings | Đã viết mã, chưa build |
+| 7 | Trung tâm tương thích | Compatibility Center | Đã build trên CI, chưa chạy trên máy thật (phân loại phần cứng, không có kết quả game) |
+| 8 | Thư viện game | Game Library | Đã build trên CI, chưa chạy trên máy thật (chỉ ghi nhớ thư mục bạn chọn, không nhận diện game) |
+| 9 | Giám sát hiệu năng | Performance Monitor | Đã build trên CI, chưa chạy trên máy thật (số đo hệ thống, không phải benchmark game) |
+| 10 | Cài đặt | Settings | Đã build trên CI, chưa chạy trên máy thật |
 
 Phong cách: giao diện tối, hiện đại, có biểu đồ hiệu năng và trạng thái hoạt động rõ ràng.
 
-### 2.2 Bộ dò phần cứng (xuất báo cáo JSON) — đã viết mã, chưa build
+### 2.2 Bộ dò phần cứng (xuất báo cáo JSON) — đã build trên CI, chưa chạy trên máy thật
 
 - **CPU:** kiến trúc, ABI, số nhân, tính năng CPU, tần số (nếu truy xuất được), hỗ trợ 64-bit.
 - **RAM:** tổng RAM, RAM khả dụng, memory class của ứng dụng, ngân sách bộ nhớ cho runtime.
@@ -132,7 +132,7 @@ Phong cách: giao diện tối, hiện đại, có biểu đồ hiệu năng và
 
 Không đánh giá khả năng chạy game chỉ dựa trên tên GPU, dung lượng RAM hay phiên bản Vulkan.
 
-### 2.3 Phân loại thiết bị — đã viết mã, chưa build
+### 2.3 Phân loại thiết bị — đã build trên CI, chưa chạy trên máy thật
 
 Ba hạng: **Cấu hình thấp** (Low-End), **Tầm trung** (Mid-Range), **Cao cấp** (High-End). Tiêu chí: CPU, GPU, RAM, Vulkan, độ ổn định driver, ngân sách bộ nhớ, hiệu năng nhiệt, hiệu năng bền vững.
 
@@ -193,8 +193,8 @@ Khả năng tái dùng (suy luận từ tên crate):
 | Giai đoạn | Nội dung | Trạng thái |
 | --- | --- | --- |
 | 1 | Audit mã nguồn | Làm một phần (xem mục 3) |
-| 2 | Nền tảng Android: project, Gradle, NDK/CMake, Rust, cầu JNI, APK ARM64 | Đã viết mã (Kotlin, Compose, NDK/CMake, JNI), **chưa build**. Chưa có Rust |
-| 3 | Dò phần cứng: CPU, RAM, GPU, Vulkan, nhiệt, báo cáo JSON | Đã viết mã, **chưa chạy trên máy thật** |
+| 2 | Nền tảng Android: project, Gradle, NDK/CMake, Rust, cầu JNI, APK ARM64 | Đã build trên CI (Kotlin, Compose, NDK/CMake, JNI), chưa chạy trên máy thật. Chưa có Rust |
+| 3 | Dò phần cứng: CPU, RAM, GPU, Vulkan, nhiệt, báo cáo JSON | Đã build trên CI, **chưa chạy trên máy thật** |
 | 4 | Nền tảng runtime: tái dùng mã Rust phù hợp, quản lý bộ nhớ, trừu tượng hóa loader, log và chẩn đoán | Chưa bắt đầu |
 | 5 | Dịch CPU: decoder, backend ARM64, ánh xạ thanh ghi, JIT, unit test | Chưa bắt đầu |
 | 6 | Tương thích Xbox: PE loader, import, HLE, luồng, bộ nhớ | Chưa bắt đầu |
@@ -209,19 +209,23 @@ Sau giai đoạn 3 sẽ có một **cổng khả thi**: đo ngân sách RAM và 
 
 ## 5. Build và kiểm chứng
 
-**Chưa có gì trong repo này được build hoặc chạy.** Môi trường viết mã không có Android SDK, NDK hay trình biên dịch Kotlin. Những gì đã được kiểm tra, và những gì chưa:
+Lần chạy GitHub Actions thành công đầu tiên: [run 50169109829](https://github.com/temu838655-dev/Vodka-android/actions/runs/50169109829) (commit `5076e32`). Lần chạy trước đó (`a9818c4`) đỏ vì lỗi của workflow, không phải của mã: bước `setup-android` cài gói `tools` đã bị Google gỡ. Đã sửa.
 
 | Hạng mục | Tình trạng |
 | --- | --- |
-| Cú pháp C++ (`vulkan_probe.cpp`) | Qua `g++ -std=c++17 -Wall -Wextra -fsyntax-only`, nhưng chỉ với file `vulkan.h` giả tự tạo, nên **không** kiểm tra API Vulkan thật |
-| Kotlin | **Chưa biên dịch.** Mới được đọc soát bằng tay và bởi một lượt rà soát độc lập (không phải trình biên dịch) |
-| Unit test (58 test) | **Chưa chạy.** Đã dò logic bằng tay |
-| Chuỗi tiếng Việt | Đã đối chiếu tự động: 311 tên dùng trong mã khớp 311 tên trong `strings.xml` |
-| XML (manifest, tài nguyên) | Qua `xmllint` (đúng cú pháp XML, chưa qua aapt2) |
-| GitHub Actions | **Chưa có kết quả chạy nào** |
-| Máy thật | **Chưa thử** trên bất kỳ thiết bị nào |
+| Biên dịch Kotlin (Compose) | Qua trên CI |
+| Unit test (58 test) | Bước `testDebugUnitTest` qua trên CI, không có test lỗi |
+| Biên dịch C++ native bằng NDK 27 và header Vulkan thật | Qua trên CI (`buildCMakeDebug[arm64-v8a]`) |
+| Căn lề 16 KB của `libvodka_probe.so` | Qua trên CI: cả ba đoạn LOAD đều căn `0x4000` |
+| APK debug | Build được và được tải lên mục Artifacts của run |
+| Chuỗi tiếng Việt | 311 tên dùng trong mã khớp 311 tên trong `strings.xml` |
+| **Chạy trên máy thật** | **Chưa.** Chưa ai cài APK, chưa xem được giao diện hay dữ liệu dò thật |
+| Độ chính xác của số đo | **Chưa kiểm chứng.** Chưa đối chiếu với thông số thật của thiết bị |
+| Các ngưỡng phân loại | Giá trị nghiên cứu tự đặt, **chưa hiệu chỉnh** bằng thử nghiệm |
 
-Cách kiểm chứng: đẩy lên GitHub và xem tab **Actions** (workflow `build.yml` chạy unit test, build APK debug, kiểm tra căn lề 16 KB của thư viện native, rồi tải APK lên). Nếu có lỗi, hãy gửi nội dung lỗi để sửa.
+CI qua chỉ chứng minh mã biên dịch được và test logic thuần qua. Nó không chứng minh ứng dụng mở được, hiển thị đúng hay đọc đúng phần cứng trên điện thoại. Việc kế tiếp là cài APK lên máy thật và xem báo cáo JSON.
+
+Tải APK: tab **Actions** của repo, chọn lần chạy mới nhất, mục **Artifacts**, `vodka-android-debug`. Workflow `build.yml` chạy unit test, build APK debug, kiểm tra căn lề 16 KB rồi tải APK lên.
 
 Build cục bộ: cần JDK 17, Android SDK (platform 35, build-tools 34.0.0), NDK `27.0.12077973` và CMake `3.22.1`.
 
