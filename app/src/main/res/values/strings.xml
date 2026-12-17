@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VODKA-ANDROID</string>
+
+    <!-- Hành động chung -->
+    <string name="action_back">Quay lại</string>
+    <string name="action_probe_again">Dò lại Vulkan</string>
+    <string name="action_refresh">Làm mới</string>
+    <string name="action_retry">Thử lại</string>
+    <string name="action_save_json">Lưu JSON</string>
+    <string name="action_share">Chia sẻ</string>
+
+    <!-- Điều hướng và tên màn hình -->
+    <string name="nav_dashboard">Tổng quan</string>
+    <string name="nav_device">Thiết bị</string>
+    <string name="nav_compat">Tương thích</string>
+    <string name="nav_library">Thư viện</string>
+    <string name="nav_settings">Cài đặt</string>
+    <string name="screen_gpu">Đồ họa (GPU)</string>
+    <string name="screen_vulkan">Kiểm tra Vulkan</string>
+    <string name="screen_cpu">Bộ dịch CPU</string>
+    <string name="screen_runtime">Runtime</string>
+    <string name="screen_perf">Hiệu năng</string>
+    <string name="screen_logs">Nhật ký</string>
+
+    <!-- Giá trị chung -->
+    <string name="value_yes">Có</string>
+    <string name="value_no">Không</string>
+    <string name="value_unknown">Không rõ</string>
+    <string name="error_title">Đã xảy ra lỗi</string>
+    <string name="empty_generic_title">Chưa có dữ liệu</string>
+    <string name="empty_generic_body">Chưa có gì để hiển thị ở đây.</string>
+
+    <!-- Bậc phần cứng và xác minh -->
+    <string name="tier_low_end">Cấp thấp</string>
+    <string name="tier_mid_range">Tầm trung</string>
+    <string name="tier_high_end">Cao cấp</string>
+    <string name="tier_undetermined">Chưa xác định</string>
+    <string name="verif_unverified">Chưa xác minh</string>
+    <string name="verif_unverified_desc">Chưa đủ dữ liệu để xác nhận thiết bị đạt yêu cầu của ứng dụng, hoặc có yêu cầu không đạt.</string>
+    <string name="verif_meets_app">Đạt yêu cầu của ứng dụng</string>
+    <string name="verif_meets_app_desc">Phần cứng đáp ứng các yêu cầu tối thiểu của chính ứng dụng này (ARM64, Vulkan 1.1, GPU thật, RAM tối thiểu). Chưa nói gì về trò chơi.</string>
+    <string name="verif_experimental">Có thể chạy runtime thử nghiệm</string>
+    <string name="verif_experimental_desc">Cần có runtime thử nghiệm và kết quả chạy thật trên máy. Chưa có runtime nên chưa thể đạt bậc này.</string>
+    <string name="verif_passed_tests">Đã qua kiểm thử trò chơi</string>
+    <string name="verif_passed_tests_desc">Cần kết quả kiểm thử thực tế với từng trò chơi. Chưa có kiểm thử nào nên chưa thể đạt bậc này.</string>
+
+    <string name="factor_cpu">CPU</string>
+    <string name="factor_gpu">GPU</string>
+    <string name="factor_ram">RAM</string>
+    <string name="factor_vulkan">Vulkan</string>
+    <string name="factor_driver_stability">Độ ổn định driver</string>
+    <string name="factor_memory_budget">Ngân sách bộ nhớ</string>
+    <string name="factor_thermal">Nhiệt</string>
+    <string name="factor_sustained">Hiệu năng duy trì</string>
+    <string name="level_low">Thấp</string>
+    <string name="level_mid">Trung bình</string>
+    <string name="level_high">Cao</string>
+    <string name="level_unmeasured">Chưa đo</string>
+
+    <string name="req_arm64">Hỗ trợ ARM64 (arm64-v8a)</string>
+    <string name="req_vulkan_available">Có Vulkan</string>
+    <string name="req_vulkan_11">Vulkan 1.1 trở lên</string>
+    <string name="req_hardware_gpu">Có GPU thật (không phải render phần mềm)</string>
+    <string name="req_ram_min">RAM tối thiểu</string>
+    <string name="req_passed">Đạt</string>
+    <string name="req_failed">Không đạt</string>
+    <string name="req_unknown">Chưa xác định</string>
+
+    <!-- Nhiệt -->
+    <string name="thermal_none">Bình thường</string>
+    <string name="thermal_light">Nhẹ</string>
+    <string name="thermal_moderate">Vừa</string>
+    <string name="thermal_severe">Nghiêm trọng</string>
+    <string name="thermal_critical">Nguy kịch</string>
+    <string name="thermal_emergency">Khẩn cấp</string>
+    <string name="thermal_shutdown">Sắp tắt máy</string>
+    <string name="thermal_unknown">Không rõ</string>
+    <string name="thermal_unsupported">Không hỗ trợ</string>
+    <string name="thermal_status_label">Trạng thái nhiệt</string>
+    <string name="thermal_headroom">Dự phòng nhiệt (10 giây)</string>
+    <string name="thermal_battery_temp">Nhiệt độ pin</string>
+    <string name="thermal_battery_level">Mức pin</string>
+    <string name="thermal_charging">Đang sạc</string>
+    <string name="thermal_power_save">Chế độ tiết kiệm pin</string>
+
+    <!-- Trạng thái bộ dò Vulkan và loại GPU -->
+    <string name="probe_ok">Thành công</string>
+    <string name="probe_unavailable">Không có Vulkan</string>
+    <string name="probe_error">Lỗi</string>
+    <string name="probe_skipped">Đã bỏ qua</string>
+    <string name="vk_type_other">Khác</string>
+    <string name="vk_type_integrated">GPU tích hợp</string>
+    <string name="vk_type_discrete">GPU rời</string>
+    <string name="vk_type_virtual">GPU ảo</string>
+    <string name="vk_type_cpu">CPU (render phần mềm)</string>
+
+    <!-- Tổng quan -->
+    <string name="dashboard_subtitle">Nghiên cứu runtime Xbox gốc trên Android ARM64</string>
+    <string name="dashboard_tier_title">Bậc phần cứng</string>
+    <string name="dashboard_measured_label">tiêu chí đã đo</string>
+    <string name="dashboard_hero_note">Vòng tròn cho biết số tiêu chí đã đo được trên tổng số. Phần chưa đo cần kiểm thử thực tế, không được đoán.</string>
+    <string name="dashboard_ram_title">RAM</string>
+    <string name="dashboard_ram_used">Đang dùng lúc dò:</string>
+    <string name="dashboard_vulkan_title">Vulkan</string>
+    <string name="dashboard_no_device">Chưa có thiết bị Vulkan</string>
+    <string name="dashboard_thermal_title">Nhiệt độ và pin</string>
+    <string name="dashboard_battery_label">Pin:</string>
+    <string name="dashboard_thermal_warning">Máy đang nóng ở mức nghiêm trọng hoặc hơn.</string>
+    <string name="dashboard_tools_title">Công cụ</string>
+    <string name="tool_status_active">Hoạt động</string>
+    <string name="tool_status_not_implemented">Chưa triển khai</string>
+    <string name="tool_device_desc">CPU, RAM, nhiệt, báo cáo JSON</string>
+    <string name="tool_gpu_desc">Nhận diện GPU và driver</string>
+    <string name="tool_vulkan_desc">Tiện ích, tính năng, giới hạn</string>
+    <string name="tool_compat_desc">Bậc phần cứng và mức xác minh</string>
+    <string name="tool_cpu_desc">Dịch x86-64 sang ARM64</string>
+    <string name="tool_runtime_desc">Quản lý runtime</string>
+    <string name="tool_library_desc">Thư mục do bạn chọn</string>
+    <string name="tool_perf_desc">Số đo thời gian thực</string>
+    <string name="tool_logs_desc">Sự kiện của phiên này</string>
+    <string name="tool_settings_desc">Báo cáo và giấy phép</string>
+
+    <string name="roadmap_title">Lộ trình 10 giai đoạn</string>
+    <string name="roadmap_p1">Khảo sát mã nguồn</string>
+    <string name="roadmap_p2">Nền tảng Android</string>
+    <string name="roadmap_p3">Dò phần cứng</string>
+    <string name="roadmap_p4">Nền tảng runtime</string>
+    <string name="roadmap_p5">Dịch CPU</string>
+    <string name="roadmap_p6">Tương thích Xbox</string>
+    <string name="roadmap_p7">Backend Vulkan</string>
+    <string name="roadmap_p8">Tương thích trò chơi</string>
+    <string name="roadmap_p9">Tối ưu hóa</string>
+    <string name="roadmap_p10">Phát hành</string>
+    <string name="roadmap_status_partial">Làm một phần</string>
+    <string name="roadmap_status_in_progress">Đang làm</string>
+    <string name="roadmap_status_not_started">Chưa bắt đầu</string>
+    <string name="roadmap_note">Trạng thái lộ trình do người phát triển ghi tay, không phải số đo tự động. Chưa có giai đoạn nào được kiểm chứng đầy đủ.</string>
+
+    <!-- Thiết bị -->
+    <string name="device_subtitle">Thông tin phần cứng đọc trực tiếp từ máy</string>
+    <string name="device_section_device">Thiết bị</string>
+    <string name="device_section_cpu">CPU</string>
+    <string name="device_section_memory">Bộ nhớ</string>
+    <string name="device_section_thermal">Nhiệt độ và pin</string>
+    <string name="device_section_report">Báo cáo</string>
+    <string name="device_manufacturer">Hãng</string>
+    <string name="device_model">Mẫu máy</string>
+    <string name="device_codename">Tên mã thiết bị</string>
+    <string name="device_hardware">Phần cứng (Build.HARDWARE)</string>
+    <string name="device_board">Bo mạch</string>
+    <string name="device_soc">SoC</string>
+    <string name="device_android">Phiên bản Android</string>
+    <string name="device_security_patch">Bản vá bảo mật</string>
+    <string name="device_kernel">Kernel</string>
+    <string name="device_display">Màn hình</string>
+
+    <string name="cpu_primary_abi">ABI chính</string>
+    <string name="cpu_supported_abis">ABI được hỗ trợ</string>
+    <string name="cpu_process_64bit">Tiến trình ứng dụng 64-bit</string>
+    <string name="cpu_logical_cores">Số nhân logic</string>
+    <string name="cpu_page_size">Kích thước trang bộ nhớ</string>
+    <string name="cpu_core_label">Nhân</string>
+    <string name="cpu_max_freq">Xung nhịp tối đa</string>
+    <string name="cpu_freq_hidden">Hệ thống không cho ứng dụng đọc xung nhịp</string>
+    <string name="cpu_features_title">Tập lệnh ARM</string>
+    <string name="cpu_features_hidden">Hệ thống không cho ứng dụng đọc danh sách tập lệnh</string>
+    <string name="cpu_feature_neon">NEON (Advanced SIMD)</string>
+    <string name="cpu_feature_aes">AES</string>
+    <string name="cpu_feature_sha">SHA-1 / SHA-2</string>
+    <string name="cpu_feature_crc32">CRC32</string>
+    <string name="cpu_feature_atomics">Atomics (LSE)</string>
+    <string name="cpu_feature_dotprod">Dot product (SDOT/UDOT)</string>
+    <string name="cpu_feature_fp16">FP16</string>
+    <string name="cpu_feature_sve">SVE</string>
+    <string name="cpu_feature_sve2">SVE2</string>
+
+    <string name="mem_total">Tổng RAM</string>
+    <string name="mem_available">RAM khả dụng lúc dò</string>
+    <string name="mem_low_threshold">Ngưỡng thiếu RAM</string>
+    <string name="mem_is_low">Đang thiếu RAM</string>
+    <string name="mem_class">Memory class</string>
+    <string name="mem_large_class">Large memory class</string>
+    <string name="mem_low_ram_device">Máy RAM thấp (Android Go)</string>
+    <string name="mem_max_heap">Heap tối đa của ứng dụng</string>
+    <string name="mem_swap">Swap (trống / tổng)</string>
+
+    <string name="report_generated_at">Tạo lúc</string>
+    <string name="report_schema">Phiên bản định dạng</string>
+    <string name="report_app_version">Phiên bản ứng dụng</string>
+    <string name="report_saved">Đã lưu báo cáo JSON</string>
+    <string name="report_save_failed">Không lưu được báo cáo</string>
+    <string name="report_share_chooser">Chia sẻ báo cáo</string>
+    <string name="report_share_subject">Báo cáo phần cứng VODKA-ANDROID</string>
+
+    <!-- Đồ họa (GPU) -->
+    <string name="gpu_subtitle">Nhận diện GPU và driver</string>
+    <string name="gpu_probe_title">Kết quả dò Vulkan</string>
+    <string name="gpu_device_count">Số thiết bị Vulkan</string>
+    <string name="gpu_unavailable_note">Máy này không có Vulkan dùng được (không nạp được thư viện hoặc không có thiết bị).</string>
+    <string name="gpu_error_note">Bộ dò Vulkan gặp lỗi. Có thể chạy lại bằng nút bên dưới.</string>
+    <string name="gpu_skipped_note">Lần dò Vulkan trước đó không kết thúc (ứng dụng có thể đã bị đóng đột ngột trong driver), nên lần này bị bỏ qua. Bạn có thể dò lại.</string>
+    <string name="gpu_technical_detail">Chi tiết kỹ thuật</string>
+    <string name="gpu_software_chip">Render phần mềm</string>
+    <string name="gpu_software_note">Thiết bị này là bộ render bằng phần mềm (CPU), không phải GPU thật.</string>
+    <string name="gpu_vendor">Nhà sản xuất</string>
+    <string name="gpu_device_id">Mã thiết bị</string>
+    <string name="gpu_type">Loại GPU</string>
+    <string name="gpu_api_version">Phiên bản Vulkan của thiết bị</string>
+    <string name="gpu_driver_name">Tên driver</string>
+    <string name="gpu_driver_info">Thông tin driver</string>
+    <string name="gpu_driver_version_raw">Phiên bản driver (thô)</string>
+    <string name="gpu_conformance">Phiên bản conformance</string>
+    <string name="gpu_device_local_heap">Heap bộ nhớ GPU lớn nhất</string>
+    <string name="gpu_system_title">Khai báo của hệ thống Android</string>
+    <string name="gpu_system_vulkan">Phiên bản Vulkan hệ thống khai báo</string>
+    <string name="gpu_system_level">Mức Vulkan hardware level</string>
+    <string name="gpu_system_compute">Vulkan compute</string>
+    <string name="gpu_not_declared">Máy không khai báo</string>
+    <string name="gpu_gles">Phiên bản OpenGL ES</string>
+    <string name="gpu_instance_version">Phiên bản Vulkan của bộ nạp (loader)</string>
+    <string name="gpu_note">Màn hình này chỉ nhận diện GPU và driver. Tên GPU, dung lượng RAM hay phiên bản Vulkan không đủ để kết luận máy chơi được trò chơi nào.</string>
+
+    <!-- Kiểm tra Vulkan -->
+    <string name="vulkan_subtitle">Tiện ích, tính năng, giới hạn</string>
+    <string name="vulkan_no_device">Chưa có dữ liệu Vulkan để kiểm tra. Hãy dò lại.</string>
+    <string name="vulkan_tab_extensions">Tiện ích</string>
+    <string name="vulkan_tab_features">Tính năng</string>
+    <string name="vulkan_tab_limits">Giới hạn</string>
+    <string name="vulkan_tab_memory">Bộ nhớ</string>
+    <string name="vulkan_search_hint">Tìm tiện ích</string>
+    <string name="vulkan_device_extensions">Tiện ích mở rộng của thiết bị</string>
+    <string name="vulkan_instance_extensions">Tiện ích mở rộng của instance</string>
+    <string name="vulkan_group_core">Tính năng Vulkan 1.0</string>
+    <string name="vulkan_group_v11">Tính năng Vulkan 1.1</string>
+    <string name="vulkan_group_v12">Tính năng Vulkan 1.2</string>
+    <string name="vulkan_group_v13">Tính năng Vulkan 1.3</string>
+    <string name="vulkan_no_features">Không đọc được danh sách tính năng</string>
+    <string name="vulkan_no_limits">Không đọc được giới hạn</string>
+    <string name="vulkan_heaps_title">Heap bộ nhớ</string>
+    <string name="vulkan_heap_label">Heap</string>
+    <string name="vulkan_device_local">Cục bộ GPU</string>
+    <string name="vulkan_memory_types">Số loại bộ nhớ</string>
+    <string name="vulkan_queues_title">Họ hàng đợi</string>
+    <string name="vulkan_queue_family">Họ hàng đợi</string>
+    <string name="vulkan_no_queues">Không đọc được họ hàng đợi</string>
+    <string name="vulkan_queue_graphics">Đồ họa</string>
+    <string name="vulkan_queue_compute">Tính toán</string>
+    <string name="vulkan_queue_transfer">Truyền</string>
+    <string name="vulkan_queue_sparse">Sparse</string>
+
+    <!-- Bộ dịch CPU -->
+    <string name="cpu_translator_subtitle">Dịch x86-64 sang ARM64</string>
+    <string name="cpu_translator_status_title">Trạng thái</string>
+    <string name="cpu_translator_status_body">Bộ dịch CPU x86-64 sang ARM64 chưa được xây dựng. Ứng dụng này hiện không chạy được mã x86-64 nào. Màn hình này chỉ hiển thị phần cứng đo được và kế hoạch nghiên cứu.</string>
+    <string name="cpu_translator_host_title">Phần cứng đo được trên máy này</string>
+    <string name="cpu_translator_arm64">Hỗ trợ ARM64 (arm64-v8a)</string>
+    <string name="cpu_translator_page16k_note">Kernel dùng trang 16 KiB. Khách x86-64 thường giả định trang 4 KiB, nên đây là điểm cần nghiên cứu khi ánh xạ bộ nhớ. Chưa kiểm chứng.</string>
+    <string name="cpu_translator_page4k_note">Kernel dùng trang 4 KiB, cùng kích thước trang với khách x86-64. Điều này chưa đủ để kết luận bộ dịch sẽ chạy được.</string>
+    <string name="cpu_translator_candidates_title">Hướng cần nghiên cứu</string>
+    <string name="cpu_translator_candidates_body">Các hướng có thể đánh giá: FEX-Emu, Box64 hoặc tự xây bộ dịch nhị phân. Chưa có đánh giá nào về giấy phép, hiệu năng hay độ ổn định; đây chỉ là danh sách cần nghiên cứu.</string>
+    <string name="cpu_translator_gate_title">Cổng khả thi</string>
+    <string name="cpu_translator_gate_body">Trước khi đầu tư vào các giai đoạn 5 đến 7, cần một cổng khả thi: đo ngân sách RAM thực tế và thử chạy bộ dịch x86-64 sang ARM64 trên một thiết bị thật. Cổng này chưa được thực hiện.</string>
+
+    <!-- Runtime -->
+    <string name="runtime_subtitle">Quản lý phiên bản runtime</string>
+    <string name="runtime_status_title">Trạng thái</string>
+    <string name="runtime_installed_count">Runtime đã cài</string>
+    <string name="runtime_free_storage">Dung lượng trống của ứng dụng</string>
+    <string name="runtime_empty_title">Chưa có runtime nào</string>
+    <string name="runtime_empty_body">Runtime Xbox thử nghiệm chưa được xây dựng (giai đoạn 4). Khi có, màn hình này sẽ quản lý các phiên bản runtime.</string>
+    <string name="runtime_empty_action">Xem trung tâm tương thích</string>
+
+    <!-- Tương thích -->
+    <string name="compat_subtitle">Phân loại thiết bị và mức xác minh</string>
+    <string name="compat_tier_title">Bậc phần cứng</string>
+    <string name="compat_no_fps_note">Phân loại dựa trên phần cứng đo được. Ứng dụng không dự đoán FPS và không kết luận trò chơi có chạy được hay không.</string>
+    <string name="compat_thermal_warning">Máy đang nóng ở mức nghiêm trọng hoặc hơn. Kết quả dò lúc này có thể không phản ánh hiệu năng bình thường.</string>
+    <string name="compat_ladder_title">Bốn bậc xác minh</string>
+    <string name="compat_ladder_current">Hiện tại</string>
+    <string name="compat_ladder_no_runtime">Chưa có runtime</string>
+    <string name="compat_ladder_no_tests">Chưa có bài kiểm thử</string>
+    <string name="compat_requirements_title">Yêu cầu của ứng dụng</string>
+    <string name="compat_factors_title">Tám tiêu chí đánh giá</string>
+    <string name="compat_unit_cores">nhân</string>
+    <string name="compat_detail_needs_tests">Cần kiểm thử thực tế mới đo được</string>
+    <string name="compat_detail_needs_long_run">Cần chạy tải dài để đo</string>
+    <string name="compat_detail_snapshot_only">chỉ là ảnh chụp tại thời điểm dò</string>
+    <string name="compat_thresholds_title">Ngưỡng phân loại</string>
+    <string name="compat_threshold_ram_mid">RAM mức trung bình</string>
+    <string name="compat_threshold_ram_high">RAM mức cao</string>
+    <string name="compat_threshold_heap_mid">Bộ nhớ GPU trung bình</string>
+    <string name="compat_threshold_heap_high">Bộ nhớ GPU cao</string>
+    <string name="compat_threshold_cpu_min">Nhân CPU tối thiểu</string>
+    <string name="compat_threshold_cpu_high">Nhân CPU mức cao</string>
+    <string name="compat_threshold_ram_min">RAM tối thiểu của ứng dụng</string>
+    <string name="compat_thresholds_note">Các ngưỡng này do ứng dụng tự đặt để nghiên cứu, chưa được hiệu chỉnh bằng thử nghiệm trò chơi thật. Bậc thiết bị lấy mức thấp nhất trong các tiêu chí đã đo.</string>
+    <string name="compat_games_title">Trò chơi đã kiểm thử</string>
+    <string name="compat_games_body">Chưa có trò chơi nào được kiểm thử. Ứng dụng không tuyên bố tương thích với bất kỳ trò chơi nào, kể cả khi thiết bị đạt yêu cầu phần cứng.</string>
+
+    <!-- Thư viện -->
+    <string name="library_subtitle">Thư mục bạn tự chọn</string>
+    <string name="library_empty_title">Thư viện đang trống</string>
+    <string name="library_empty_body">Chọn thư mục chứa dữ liệu trò chơi mà bạn sở hữu hợp pháp. Ứng dụng chỉ ghi nhớ thư mục, không sao chép hay nhận diện nội dung.</string>
+    <string name="library_pick_folder">Chọn thư mục</string>
+    <string name="library_pick_another">Chọn thêm thư mục</string>
+    <string name="library_legal_note">Chỉ dùng dữ liệu bạn có quyền sử dụng. Ứng dụng không kèm trò chơi, không phân phối tài nguyên trò chơi và không vượt qua DRM.</string>
+    <string name="library_entry_count">Số mục ở cấp trên cùng:</string>
+    <string name="library_inaccessible">Không truy cập được. Hãy gỡ rồi chọn lại thư mục.</string>
+    <string name="library_not_checked">Chưa kiểm tra tương thích</string>
+    <string name="library_remove">Gỡ khỏi thư viện</string>
+    <string name="library_remove_hint">Chỉ gỡ khỏi danh sách trong ứng dụng, không xóa tệp nào trên máy.</string>
+
+    <!-- Hiệu năng -->
+    <string name="perf_subtitle">Số đo hệ thống theo thời gian thực</string>
+    <string name="perf_pause">Tạm dừng</string>
+    <string name="perf_resume">Tiếp tục</string>
+    <string name="perf_ram_title">RAM khả dụng</string>
+    <string name="perf_battery_title">Nhiệt độ pin</string>
+    <string name="perf_headroom_title">Dự phòng nhiệt (dự báo 10 giây)</string>
+    <string name="perf_cpu_title">Xung nhịp CPU cao nhất</string>
+    <string name="perf_cpu_hidden">Hệ thống không cho ứng dụng đọc xung nhịp CPU</string>
+    <string name="perf_unavailable">Không đọc được</string>
+    <string name="perf_note">Đây là số đo hệ thống theo thời gian thực khi ứng dụng đang mở, không phải điểm chuẩn hay FPS của trò chơi. Dự phòng nhiệt càng gần 1,0 thì máy càng gần ngưỡng bị giới hạn nghiêm trọng.</string>
+
+    <!-- Nhật ký -->
+    <string name="logs_subtitle">Chỉ lưu trong bộ nhớ, tối đa 500 dòng của phiên này</string>
+    <string name="logs_empty_title">Chưa có nhật ký</string>
+    <string name="logs_empty_body">Nhật ký của phiên này đang trống.</string>
+    <string name="logs_clear">Xóa nhật ký</string>
+    <string name="logs_share_chooser">Chia sẻ nhật ký</string>
+    <string name="logs_share_subject">Nhật ký VODKA-ANDROID</string>
+
+    <!-- Cài đặt -->
+    <string name="settings_subtitle">Báo cáo, nhật ký và thông tin ứng dụng</string>
+    <string name="settings_report_title">Báo cáo phần cứng</string>
+    <string name="settings_report_body">Báo cáo JSON gồm thông tin thiết bị, CPU, RAM, Vulkan, nhiệt và phân loại. Đây là số đo phần cứng, không phải kết quả chơi game.</string>
+    <string name="settings_probe_title">Dò phần cứng</string>
+    <string name="settings_probe_body">Chạy lại bộ dò Vulkan, kể cả khi lần dò trước bị gián đoạn. Dùng khi mục Đồ họa báo đã bỏ qua hoặc lỗi.</string>
+    <string name="settings_logs_body">Xem các sự kiện của phiên hiện tại: dò phần cứng, lưu báo cáo, thư viện.</string>
+    <string name="settings_open_logs">Mở nhật ký</string>
+    <string name="settings_privacy_title">Quyền riêng tư</string>
+    <string name="settings_privacy_body">Báo cáo chỉ chứa thông số phần cứng. Không có số serial, IMEI, mã quảng cáo hay tài khoản. Ứng dụng không xin quyền Internet và không gửi dữ liệu đi đâu; bạn tự quyết định lưu hay chia sẻ.</string>
+    <string name="settings_legal_title">Giấy phép và bản quyền</string>
+    <string name="settings_legal_body">Mã nguồn dựa trên dự án VODKA của skuza-oss (GPL-3.0-or-later). Ứng dụng này là dự án nghiên cứu độc lập, không liên kết với Microsoft hay bất kỳ nhà phát hành nào.</string>
+    <string name="settings_legal_notice">Chỉ thử với dữ liệu bạn có quyền sử dụng. Ứng dụng không phân phối trò chơi, không vượt DRM và không có quyền truy cập firmware hay SDK của Xbox.</string>
+    <string name="settings_about_title">Giới thiệu</string>
+    <string name="settings_version">Phiên bản</string>
+    <string name="settings_build_type">Loại bản dựng</string>
+    <string name="settings_license">Giấy phép</string>
+    <string name="settings_open_repo">Mã nguồn</string>
+    <string name="settings_open_upstream">Dự án gốc</string>
+    <string name="settings_no_browser">Không tìm thấy trình duyệt để mở liên kết</string>
+</resources>

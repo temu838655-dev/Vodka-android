@@ -2,16 +2,17 @@
 
 Nghiên cứu Xbox Runtime native cho Android (ARM64). Nhánh Android độc lập, dựa trên mã nguồn [VODKA](https://github.com/skuza-oss/vodka) của skuza.
 
-**Trạng thái hiện tại:** Giai đoạn 1 (audit mã nguồn) đã xong. Repo này **chưa có mã Android**. Chưa có bất kỳ tuyên bố tương thích game nào, vì chưa có kiểm thử thực tế.
+**Trạng thái hiện tại:** Giai đoạn 1 (audit) làm một phần. Giai đoạn 2–3 (nền tảng Android và dò phần cứng) **đã viết mã nhưng chưa được build hay chạy**: xem [mục 5](#5-build-và-kiểm-chứng). Ứng dụng hiện chỉ đo và báo cáo phần cứng. Nó **không chạy được game nào** và không có bất kỳ tuyên bố tương thích game nào, vì chưa có kiểm thử thực tế.
 
 ## Mục lục
 
 1. [Tính năng của VODKA (bản Windows gốc)](#1-tính-năng-của-vodka-bản-windows-gốc)
-2. [Tính năng dự kiến của VODKA-ANDROID](#2-tính-năng-dự-kiến-của-vodka-android-chưa-triển-khai)
+2. [Tính năng của VODKA-ANDROID](#2-tính-năng-của-vodka-android-dự-kiến-và-hiện-trạng)
 3. [Kết quả audit giai đoạn 1](#3-kết-quả-audit-giai-đoạn-1)
 4. [Lộ trình](#4-lộ-trình)
-5. [Bản quyền và an toàn](#5-bản-quyền-và-an-toàn)
-6. [Nguồn tham khảo](#6-nguồn-tham-khảo)
+5. [Build và kiểm chứng](#5-build-và-kiểm-chứng)
+6. [Bản quyền và an toàn](#6-bản-quyền-và-an-toàn)
+7. [Nguồn tham khảo](#7-nguồn-tham-khảo)
 
 ---
 
@@ -101,28 +102,28 @@ Dòng trạng thái cho biết GPU và VRAM, thư mục game đang dùng, và s�
 
 ---
 
-## 2. Tính năng dự kiến của VODKA-ANDROID (chưa triển khai)
+## 2. Tính năng của VODKA-ANDROID (dự kiến và hiện trạng)
 
-Toàn bộ mục này là **kế hoạch**. Chưa có mã, chưa build, chưa kiểm thử. Ứng dụng sẽ không hiển thị nút hay tính năng giả.
+Mục này là **kế hoạch ban đầu**. Cột trạng thái cho biết phần nào đã có mã. "Đã viết mã" nghĩa là có mã trong repo, **chưa** có nghĩa là đã build hay chạy được. Ứng dụng không hiển thị nút hay tính năng giả: màn hình chưa triển khai nói rõ là chưa triển khai.
 
 ### 2.1 Ứng dụng Android (Kotlin, Jetpack Compose, NDK, Rust, JNI, CMake)
 
 | # | Màn hình | Tên gốc | Trạng thái |
 | --- | --- | --- | --- |
-| 1 | Trang chủ | Home Dashboard | Chưa triển khai |
-| 2 | Thông tin thiết bị | Device Information | Chưa triển khai |
-| 3 | Dò GPU | GPU Detector | Chưa triển khai |
-| 4 | Kiểm tra Vulkan | Vulkan Inspector | Chưa triển khai |
-| 5 | Bộ dịch CPU | CPU Translator | Chưa triển khai |
-| 6 | Quản lý Runtime | Runtime Manager | Chưa triển khai |
-| 7 | Trung tâm tương thích | Compatibility Center | Chưa triển khai |
-| 8 | Thư viện game | Game Library | Chưa triển khai |
-| 9 | Giám sát hiệu năng | Performance Monitor | Chưa triển khai |
-| 10 | Cài đặt | Settings | Chưa triển khai |
+| 1 | Trang chủ | Home Dashboard | Đã viết mã, chưa build |
+| 2 | Thông tin thiết bị | Device Information | Đã viết mã, chưa build |
+| 3 | Dò GPU | GPU Detector | Đã viết mã, chưa build |
+| 4 | Kiểm tra Vulkan | Vulkan Inspector | Đã viết mã, chưa build |
+| 5 | Bộ dịch CPU | CPU Translator | Chỉ có màn hình thông tin; bộ dịch **chưa triển khai** |
+| 6 | Quản lý Runtime | Runtime Manager | Chỉ có màn hình trạng thái; runtime **chưa triển khai** |
+| 7 | Trung tâm tương thích | Compatibility Center | Đã viết mã, chưa build (phân loại phần cứng, không có kết quả game) |
+| 8 | Thư viện game | Game Library | Đã viết mã, chưa build (chỉ ghi nhớ thư mục bạn chọn, không nhận diện game) |
+| 9 | Giám sát hiệu năng | Performance Monitor | Đã viết mã, chưa build (số đo hệ thống, không phải benchmark game) |
+| 10 | Cài đặt | Settings | Đã viết mã, chưa build |
 
 Phong cách: giao diện tối, hiện đại, có biểu đồ hiệu năng và trạng thái hoạt động rõ ràng.
 
-### 2.2 Bộ dò phần cứng (xuất báo cáo JSON)
+### 2.2 Bộ dò phần cứng (xuất báo cáo JSON) — đã viết mã, chưa build
 
 - **CPU:** kiến trúc, ABI, số nhân, tính năng CPU, tần số (nếu truy xuất được), hỗ trợ 64-bit.
 - **RAM:** tổng RAM, RAM khả dụng, memory class của ứng dụng, ngân sách bộ nhớ cho runtime.
@@ -131,7 +132,7 @@ Phong cách: giao diện tối, hiện đại, có biểu đồ hiệu năng và
 
 Không đánh giá khả năng chạy game chỉ dựa trên tên GPU, dung lượng RAM hay phiên bản Vulkan.
 
-### 2.3 Phân loại thiết bị
+### 2.3 Phân loại thiết bị — đã viết mã, chưa build
 
 Ba hạng: **Cấu hình thấp** (Low-End), **Tầm trung** (Mid-Range), **Cao cấp** (High-End). Tiêu chí: CPU, GPU, RAM, Vulkan, độ ổn định driver, ngân sách bộ nhớ, hiệu năng nhiệt, hiệu năng bền vững.
 
@@ -143,6 +144,8 @@ Bốn trạng thái xác minh, tách bạch nhau:
 4. Thiết bị chưa được kiểm chứng.
 
 Không đưa ra FPS dự đoán khi chưa có benchmark đáng tin cậy.
+
+Hiện trạng trong mã: bộ phân loại lấy mức **thấp nhất** trong các tiêu chí đã đo (CPU, GPU, RAM, Vulkan, ngân sách bộ nhớ). Độ ổn định driver, nhiệt và hiệu năng bền vững luôn là "Chưa đo", vì cần chạy tải thật. Tên GPU không bao giờ nâng mức đánh giá. Chỉ hai trạng thái xác minh đạt được hiện nay: "Chưa xác minh" và "Đạt yêu cầu của ứng dụng". Hai trạng thái còn lại cần runtime và kiểm thử game, chưa tồn tại. Các ngưỡng (RAM, nhân CPU, bộ nhớ GPU) là giá trị nghiên cứu **chưa hiệu chỉnh** bằng thử nghiệm.
 
 ### 2.4 Các module lõi (nghiên cứu)
 
@@ -189,9 +192,9 @@ Khả năng tái dùng (suy luận từ tên crate):
 
 | Giai đoạn | Nội dung | Trạng thái |
 | --- | --- | --- |
-| 1 | Audit mã nguồn | Hoàn thành (một phần, xem mục 3) |
-| 2 | Nền tảng Android: project, Gradle, NDK/CMake, Rust, cầu JNI, APK ARM64 | Chưa bắt đầu |
-| 3 | Dò phần cứng: CPU, RAM, GPU, Vulkan, nhiệt, báo cáo JSON | Chưa bắt đầu |
+| 1 | Audit mã nguồn | Làm một phần (xem mục 3) |
+| 2 | Nền tảng Android: project, Gradle, NDK/CMake, Rust, cầu JNI, APK ARM64 | Đã viết mã (Kotlin, Compose, NDK/CMake, JNI), **chưa build**. Chưa có Rust |
+| 3 | Dò phần cứng: CPU, RAM, GPU, Vulkan, nhiệt, báo cáo JSON | Đã viết mã, **chưa chạy trên máy thật** |
 | 4 | Nền tảng runtime: tái dùng mã Rust phù hợp, quản lý bộ nhớ, trừu tượng hóa loader, log và chẩn đoán | Chưa bắt đầu |
 | 5 | Dịch CPU: decoder, backend ARM64, ánh xạ thanh ghi, JIT, unit test | Chưa bắt đầu |
 | 6 | Tương thích Xbox: PE loader, import, HLE, luồng, bộ nhớ | Chưa bắt đầu |
@@ -204,7 +207,42 @@ Sau giai đoạn 3 sẽ có một **cổng khả thi**: đo ngân sách RAM và 
 
 ---
 
-## 5. Bản quyền và an toàn
+## 5. Build và kiểm chứng
+
+**Chưa có gì trong repo này được build hoặc chạy.** Môi trường viết mã không có Android SDK, NDK hay trình biên dịch Kotlin. Những gì đã được kiểm tra, và những gì chưa:
+
+| Hạng mục | Tình trạng |
+| --- | --- |
+| Cú pháp C++ (`vulkan_probe.cpp`) | Qua `g++ -std=c++17 -Wall -Wextra -fsyntax-only`, nhưng chỉ với file `vulkan.h` giả tự tạo, nên **không** kiểm tra API Vulkan thật |
+| Kotlin | **Chưa biên dịch.** Mới được đọc soát bằng tay và bởi một lượt rà soát độc lập (không phải trình biên dịch) |
+| Unit test (58 test) | **Chưa chạy.** Đã dò logic bằng tay |
+| Chuỗi tiếng Việt | Đã đối chiếu tự động: 311 tên dùng trong mã khớp 311 tên trong `strings.xml` |
+| XML (manifest, tài nguyên) | Qua `xmllint` (đúng cú pháp XML, chưa qua aapt2) |
+| GitHub Actions | **Chưa có kết quả chạy nào** |
+| Máy thật | **Chưa thử** trên bất kỳ thiết bị nào |
+
+Cách kiểm chứng: đẩy lên GitHub và xem tab **Actions** (workflow `build.yml` chạy unit test, build APK debug, kiểm tra căn lề 16 KB của thư viện native, rồi tải APK lên). Nếu có lỗi, hãy gửi nội dung lỗi để sửa.
+
+Build cục bộ: cần JDK 17, Android SDK (platform 35, build-tools 34.0.0), NDK `27.0.12077973` và CMake `3.22.1`.
+
+```
+gradle --no-daemon testDebugUnitTest
+gradle --no-daemon assembleDebug
+```
+
+**Chưa có Gradle wrapper** (`gradlew`) trong repo. Chạy `gradle wrapper --gradle-version 8.10.2` một lần, hoặc mở project bằng Android Studio. CI dùng lệnh `gradle` trực tiếp nên không bị ảnh hưởng.
+
+Các lựa chọn cần biết:
+
+- Ứng dụng chỉ build cho **arm64-v8a**. Máy 32-bit hoặc x86 không được hỗ trợ.
+- Toàn bộ chuỗi giao diện tiếng Việt nằm trong `res/values/strings.xml` mặc định (không dùng `values-vi`), để chuỗi luôn tồn tại.
+- Ứng dụng **không xin quyền nào**, kể cả Internet. Báo cáo JSON không chứa số serial, IMEI hay mã quảng cáo.
+- Thư viện native dò Vulkan chỉ nạp `libvulkan.so`, đọc thông số rồi hủy instance, không tạo thiết bị hay bề mặt vẽ. Nếu lần dò trước làm tiến trình chết trong driver, lần mở sau sẽ bỏ qua dò tự động và báo rõ (có nút "Dò lại Vulkan").
+- Thư viện game: chỉ ghi nhớ thư mục do bạn chọn (Storage Access Framework). Nút gỡ chỉ bỏ khỏi danh sách, không xóa tệp. Không nhận diện game, không sao chép dữ liệu.
+
+---
+
+## 6. Bản quyền và an toàn
 
 - Mã nguồn VODKA/larp theo giấy phép **GPL-3.0-or-later**, nên nhánh Android cũng phải giữ giấy phép này.
 - Repo này **không chứa game, tài sản game hay firmware**, và sẽ không bao giờ chứa.
@@ -213,7 +251,7 @@ Sau giai đoạn 3 sẽ có một **cổng khả thi**: đo ngân sách RAM và 
 - Không bịa kết quả benchmark. Không tuyên bố tương thích game khi chưa kiểm chứng.
 - Đây là dự án nghiên cứu, không liên kết hay được chứng thực bởi Microsoft hoặc nhà phát hành game nào.
 
-## 6. Nguồn tham khảo
+## 7. Nguồn tham khảo
 
 - [VODKA (skuza-oss)](https://github.com/skuza-oss/vodka) và [CHANGELOG](https://raw.githubusercontent.com/skuza-oss/vodka/master/CHANGELOG.md)
 - [larp (LarpCity)](https://github.com/larpcity/larp), nguồn gốc của VODKA
