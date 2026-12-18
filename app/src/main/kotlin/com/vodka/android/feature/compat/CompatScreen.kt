@@ -236,7 +236,12 @@ private fun factorDetail(factor: Factor, report: DeviceReport): String {
         Factor.DRIVER_STABILITY -> stringResource(R.string.compat_detail_needs_tests)
         Factor.MEMORY_BUDGET -> {
             val heap = device?.largestDeviceLocalHeapBytes
-            if (heap != null) formatBytes(heap) else unknown
+            when {
+                heap == null -> unknown
+                heap * 4L >= report.memory.totalBytes * 3L ->
+                    formatBytes(heap) + " · " + stringResource(R.string.compat_detail_shared_memory)
+                else -> formatBytes(heap)
+            }
         }
         Factor.THERMAL -> {
             val status = report.thermal.thermalStatus

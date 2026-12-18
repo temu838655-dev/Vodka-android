@@ -130,6 +130,17 @@ class DeviceClassifierTest {
     }
 
     @Test
+    fun sharedMemory_budgetIsCappedByRam() {
+        val heaps = listOf(VulkanHeap(sizeBytes = 3_900_000_000L, deviceLocal = true))
+        val result = classify(
+            memory = fixtureMemory(totalBytes = 3_900_000_000L),
+            gpu = fixtureGpu(devices = listOf(fixtureDevice(heaps = heaps))),
+        )
+        assertEquals(FactorLevel.LOW, result.level(Factor.RAM))
+        assertEquals(FactorLevel.LOW, result.level(Factor.MEMORY_BUDGET))
+    }
+
+    @Test
     fun hostVisibleHeapsAreIgnoredForMemoryBudget() {
         val heaps = listOf(
             VulkanHeap(sizeBytes = 16L * GIB, deviceLocal = false),

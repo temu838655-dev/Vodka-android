@@ -87,7 +87,7 @@ object DeviceClassifier {
             FactorAssessment(Factor.RAM, ramLevel(memory)),
             FactorAssessment(Factor.VULKAN, vulkanLevel(gpu, device)),
             FactorAssessment(Factor.DRIVER_STABILITY, FactorLevel.UNMEASURED),
-            FactorAssessment(Factor.MEMORY_BUDGET, memoryBudgetLevel(gpu, device)),
+            FactorAssessment(Factor.MEMORY_BUDGET, memoryBudgetLevel(gpu, device, memory)),
             FactorAssessment(Factor.THERMAL, FactorLevel.UNMEASURED),
             FactorAssessment(Factor.SUSTAINED_PERFORMANCE, FactorLevel.UNMEASURED),
         )
@@ -161,16 +161,22 @@ object DeviceClassifier {
         return FactorLevel.UNMEASURED
     }
 
-    internal fun memoryBudgetLevel(gpu: GpuReport, device: VulkanDevice?): FactorLevel {
+    /**
+     * Phone GPUs share system RAM, so the Vulkan heap size only echoes total RAM. The budget is
+     * therefore capped by the RAM level: the same memory is never rated higher as a "GPU budget".
+     */
+    internal fun memoryBudgetLevel(gpu: GpuReport, device: VulkanDevice?, memory: MemoryReport): FactorLevel {
         val heap = device?.largestDeviceLocalHeapBytes
         if (heap == null) {
             return if (gpu.probeStatus == VulkanProbeStatus.UNAVAILABLE) FactorLevel.LOW else FactorLevel.UNMEASURED
         }
-        return when {
+        val heapLevel = when {
             heap >= Thresholds.HEAP_HIGH_BYTES -> FactorLevel.HIGH
             heap >= Thresholds.HEAP_MID_BYTES -> FactorLevel.MID
             else -> FactorLevel.LOW
         }
+        val ramLevel = ramLevel(memory)
+        return if (ramLevel.ordinal < heapLevel.ordinal) ramLevel else heapLevel
     }
 
     internal fun requirements(

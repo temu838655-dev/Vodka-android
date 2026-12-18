@@ -285,6 +285,7 @@
     <string name="compat_unit_cores">nhân</string>
     <string name="compat_detail_needs_tests">Cần kiểm thử thực tế mới đo được</string>
     <string name="compat_detail_needs_long_run">Cần chạy tải dài để đo</string>
+    <string name="compat_detail_shared_memory">dùng chung với RAM hệ thống</string>
     <string name="compat_detail_snapshot_only">chỉ là ảnh chụp tại thời điểm dò</string>
     <string name="compat_thresholds_title">Ngưỡng phân loại</string>
     <string name="compat_threshold_ram_mid">RAM mức trung bình</string>
@@ -294,7 +295,7 @@
     <string name="compat_threshold_cpu_min">Nhân CPU tối thiểu</string>
     <string name="compat_threshold_cpu_high">Nhân CPU mức cao</string>
     <string name="compat_threshold_ram_min">RAM tối thiểu của ứng dụng</string>
-    <string name="compat_thresholds_note">Các ngưỡng này do ứng dụng tự đặt để nghiên cứu, chưa được hiệu chỉnh bằng thử nghiệm trò chơi thật. Bậc thiết bị lấy mức thấp nhất trong các tiêu chí đã đo. Nếu mọi nhân CPU đều là nhân in-order (như Cortex-A53, A55), CPU bị xếp mức thấp vì không có nhân hiệu năng cao.</string>
+    <string name="compat_thresholds_note">Các ngưỡng này do ứng dụng tự đặt để nghiên cứu, chưa được hiệu chỉnh bằng thử nghiệm trò chơi thật. Bậc thiết bị lấy mức thấp nhất trong các tiêu chí đã đo. Bộ nhớ GPU trên điện thoại dùng chung RAM hệ thống nên ngân sách bộ nhớ không vượt mức RAM. Nếu mọi nhân CPU đều là nhân in-order (như Cortex-A53, A55), CPU bị xếp mức thấp vì không có nhân hiệu năng cao.</string>
     <string name="compat_games_title">Trò chơi đã kiểm thử</string>
     <string name="compat_games_body">Chưa có trò chơi nào được kiểm thử. Ứng dụng không tuyên bố tương thích với bất kỳ trò chơi nào, kể cả khi thiết bị đạt yêu cầu phần cứng.</string>
 
