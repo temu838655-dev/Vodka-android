@@ -120,6 +120,7 @@ Mục này là **kế hoạch ban đầu**. Cột trạng thái cho biết phầ
 | 8 | Thư viện game | Game Library | Đã build trên CI, chưa chạy trên máy thật (chỉ ghi nhớ thư mục bạn chọn, không nhận diện game) |
 | 9 | Giám sát hiệu năng | Performance Monitor | Đã build trên CI, chưa chạy trên máy thật (số đo hệ thống, không phải benchmark game) |
 | 10 | Cài đặt | Settings | Đã build trên CI, chưa chạy trên máy thật |
+| 11 | Kiểm tra khả thi | Feasibility Check | Đã build trên CI, chưa chạy trên máy thật (công cụ đo bổ sung ngoài 10 màn hình ban đầu, xem 2.5) |
 
 Phong cách: giao diện tối, hiện đại, có biểu đồ hiệu năng và trạng thái hoạt động rõ ràng.
 
@@ -162,6 +163,22 @@ Vulkan không thay thế trực tiếp D3D12, nên backend GPU phải là một 
 
 Với mỗi API của runtime Xbox, tình trạng được phân thành: đã triển khai, đang nghiên cứu, chưa hỗ trợ, cần kiểm thử.
 
+### 2.5 Kiểm tra khả thi — đã build trên CI, chưa chạy trên máy thật
+
+Màn hình này (Trang chủ, ô "Kiểm tra khả thi", hoặc nút trong màn Bộ dịch CPU) chạy các phép đo thật trên máy khi bạn bấm "Chạy kiểm tra". Không tự chạy.
+
+| Phép kiểm | Cách đo | Đạt khi |
+| --- | --- | --- |
+| Bộ nhớ thực thi được | Cấp vùng nhớ ghi được, ghi hai lệnh ARM64 (`mov w0, #42`, `ret`), đổi sang đọc+chạy, gọi thử; cũng thử cấp thẳng vùng RWX | Hàm chạy và trả về 42. Bộ dịch động cần khả năng này |
+| Không gian địa chỉ | Đặt chỗ các vùng 1–256 GiB không cấp RAM thật, báo vùng lớn nhất thành công, kèm giới hạn `RLIMIT_AS` | Vùng lớn nhất từ 32 GiB trở lên |
+| RAM so với mốc tham chiếu | So tổng RAM với 18 GiB, đầu thấp của khoảng 18–22 GiB ghi trong changelog VODKA cho bản PC | Tổng RAM từ 18 GiB trở lên. Mốc này **chưa kiểm chứng** |
+
+Màn hình còn đo băng thông `memcpy` và tốc độ vòng lặp số nguyên một nhân, chỉ để tham khảo, không dùng để chấm đạt hay trượt.
+
+Kết luận gồm ba mức: **Bị chặn** (có phép kiểm trượt), **Chưa kết luận** (có phép kiểm không đo được) và **Không thấy yếu tố chặn** (cả ba đạt). Mức thứ ba **không** có nghĩa game chạy được: bộ dịch CPU, runtime Xbox, lớp D3D12 sang Vulkan và độ ổn định driver, nhiệt, hiệu năng kéo dài đều chưa được đo. Kết quả lưu và chia sẻ được dưới dạng JSON.
+
+Lần đo được bảo vệ chống sập: cờ ghi trước khi gọi native, xóa sau khi xong. Nếu lần trước làm tiến trình chết, màn hình báo lỗi rõ thay vì tự chạy lại.
+
 ---
 
 ## 3. Kết quả audit giai đoạn 1
@@ -203,23 +220,24 @@ Khả năng tái dùng (suy luận từ tên crate):
 | 9 | Tối ưu: CPU, GPU, bộ nhớ, nhiệt, pin | Chưa bắt đầu |
 | 10 | Phát hành: hoàn thiện UI, kiểm tra bảo mật, kiểm thử nhiều thiết bị, GitHub Release, tài liệu cài đặt | Chưa bắt đầu |
 
-Sau giai đoạn 3 sẽ có một **cổng khả thi**: đo ngân sách RAM và thử nghiệm dịch CPU trên máy thật. Chỉ đầu tư tiếp giai đoạn 5–7 nếu qua cổng này.
+Sau giai đoạn 3 cần một **cổng khả thi** trước khi đầu tư giai đoạn 5–7. Hiện đã có công cụ đo (màn hình "Kiểm tra khả thi", mục 2.5): thử cấp bộ nhớ thực thi được, đặt chỗ không gian địa chỉ, so RAM với mốc tham chiếu. **Chưa có** phần thử dịch lệnh x86-64 sang ARM64 thật, vì bộ dịch thuộc giai đoạn 5 và chưa viết. Vì vậy cổng chưa thể kết luận "nên làm tiếp"; kết quả "không thấy chặn" của công cụ không phải lời hứa game chạy được.
 
 ---
 
 ## 5. Build và kiểm chứng
 
-Lần chạy GitHub Actions thành công đầu tiên: [run 50169109829](https://github.com/temu838655-dev/Vodka-android/actions/runs/50169109829) (commit `5076e32`). Lần chạy trước đó (`a9818c4`) đỏ vì lỗi của workflow, không phải của mã: bước `setup-android` cài gói `tools` đã bị Google gỡ. Đã sửa.
+Lần chạy GitHub Actions thành công đầu tiên: [run 50169109829](https://github.com/temu838655-dev/Vodka-android/actions/runs/50169109829) (commit `5076e32`). Lần chạy mới nhất, gồm cả màn hình Kiểm tra khả thi: [run 50257565942](https://github.com/temu838655-dev/Vodka-android/actions/runs/50257565942) (commit `3a73b78`), thành công. Lần chạy trước đó (`a9818c4`) đỏ vì lỗi của workflow, không phải của mã: bước `setup-android` cài gói `tools` đã bị Google gỡ. Đã sửa.
 
 | Hạng mục | Tình trạng |
 | --- | --- |
 | Biên dịch Kotlin (Compose) | Qua trên CI |
-| Unit test (58 test) | Bước `testDebugUnitTest` qua trên CI, không có test lỗi |
+| Unit test (83 test) | Bước `testDebugUnitTest` qua trên CI, không có test lỗi |
 | Biên dịch C++ native bằng NDK 27 và header Vulkan thật | Qua trên CI (`buildCMakeDebug[arm64-v8a]`) |
 | Căn lề 16 KB của `libvodka_probe.so` | Qua trên CI: cả ba đoạn LOAD đều căn `0x4000` |
 | APK debug | Build được và được tải lên mục Artifacts của run |
-| Chuỗi tiếng Việt | 311 tên dùng trong mã khớp 311 tên trong `strings.xml` |
-| **Chạy trên máy thật** | **Chưa.** Chưa ai cài APK, chưa xem được giao diện hay dữ liệu dò thật |
+| Chuỗi tiếng Việt | 356 tên dùng trong mã khớp 356 tên trong `strings.xml` |
+| Chạy trên máy thật | **Một phần.** Bản đầu đã được cài trên vivo V2111 (MT6765, 8 nhân Cortex-A53, 3,7 GiB RAM) và các màn Thiết bị, Trang chủ, Tương thích hiển thị được. Các sửa lỗi sau đó (nút bị cắt chữ, nhân in-order, trần ngân sách bộ nhớ) và màn Kiểm tra khả thi **chưa** được xem trên máy |
+| Thử thực thi mã ARM64 (JIT) của màn Kiểm tra khả thi | **Chưa chạy trên thiết bị.** C++ biên dịch được cho arm64-v8a trên CI; phần logic đánh giá được unit test; thử JIT thật chỉ chạy được trên điện thoại ARM64 |
 | Độ chính xác của số đo | **Chưa kiểm chứng.** Chưa đối chiếu với thông số thật của thiết bị |
 | Các ngưỡng phân loại | Giá trị nghiên cứu tự đặt, **chưa hiệu chỉnh** bằng thử nghiệm |
 
