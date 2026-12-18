@@ -8,6 +8,7 @@ enum class Route(val path: String) {
     CpuTranslator("cpu_translator"),
     Runtime("runtime"),
     Compat("compat"),
+    Feasibility("feasibility"),
     Library("library"),
     Perf("perf"),
     Logs("logs"),

@@ -2,7 +2,10 @@ package com.vodka.android.feature.cpu
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -21,6 +24,7 @@ import com.vodka.android.core.ui.ScreenScaffold
 import com.vodka.android.core.ui.SectionCard
 import com.vodka.android.core.ui.StatusChip
 import com.vodka.android.core.ui.UiStateHost
+import com.vodka.android.core.ui.VodkaButton
 import com.vodka.android.core.ui.formatBytes
 
 private const val PAGE_SIZE_4K = 4096L
@@ -30,6 +34,7 @@ private const val PAGE_SIZE_16K = 16384L
 fun CpuTranslatorScreen(
     state: UiState<DeviceReport>,
     onRetry: () -> Unit,
+    onOpenFeasibility: () -> Unit,
     onBack: () -> Unit,
 ) {
     ScreenScaffold(
@@ -80,6 +85,12 @@ fun CpuTranslatorScreen(
                             text = stringResource(R.string.cpu_translator_gate_body),
                             style = MaterialTheme.typography.bodyMedium,
                             color = VodkaColors.TextPrimary,
+                        )
+                        Spacer(Modifier.size(12.dp))
+                        VodkaButton(
+                            text = stringResource(R.string.feasibility_open),
+                            onClick = onOpenFeasibility,
+                            modifier = Modifier.fillMaxWidth(),
                         )
                     }
                 }

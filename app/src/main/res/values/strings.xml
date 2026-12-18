@@ -260,7 +260,7 @@
     <string name="cpu_translator_candidates_title">Hướng cần nghiên cứu</string>
     <string name="cpu_translator_candidates_body">Các hướng có thể đánh giá: FEX-Emu, Box64 hoặc tự xây bộ dịch nhị phân. Chưa có đánh giá nào về giấy phép, hiệu năng hay độ ổn định; đây chỉ là danh sách cần nghiên cứu.</string>
     <string name="cpu_translator_gate_title">Cổng khả thi</string>
-    <string name="cpu_translator_gate_body">Trước khi đầu tư vào các giai đoạn 5 đến 7, cần một cổng khả thi: đo ngân sách RAM thực tế và thử chạy bộ dịch x86-64 sang ARM64 trên một thiết bị thật. Cổng này chưa được thực hiện.</string>
+    <string name="cpu_translator_gate_body">Cổng khả thi đã có công cụ đo phần cứng và hệ điều hành: bộ nhớ thực thi kiểu JIT, dải địa chỉ ảo và RAM. Phần thử bộ dịch x86-64 sang ARM64 thật sự vẫn chưa được thực hiện.</string>
 
     <!-- Runtime -->
     <string name="runtime_subtitle">Quản lý phiên bản runtime</string>
@@ -352,4 +352,50 @@
     <string name="settings_open_repo">Mã nguồn</string>
     <string name="settings_open_upstream">Dự án gốc</string>
     <string name="settings_no_browser">Không tìm thấy trình duyệt để mở liên kết</string>
+
+    <!-- Kiểm tra khả thi -->
+    <string name="screen_feasibility">Kiểm tra khả thi</string>
+    <string name="tool_feasibility_desc">Bộ nhớ JIT, dải địa chỉ ảo, RAM</string>
+    <string name="feasibility_subtitle">Cổng khả thi: thử trực tiếp trên máy này</string>
+    <string name="feasibility_open">Mở kiểm tra khả thi</string>
+    <string name="feasibility_run">Chạy kiểm tra</string>
+    <string name="feasibility_run_again">Chạy lại</string>
+    <string name="feasibility_empty_title">Chưa chạy kiểm tra</string>
+    <string name="feasibility_empty_body">Bài thử chạy khoảng một giây ngay trên máy: tạo hai lệnh ARM64 rồi chạy thử như một bộ dịch JIT, đặt trước vùng địa chỉ ảo, và đo tốc độ sao chép bộ nhớ. Không nạp game hay mã lạ nào.</string>
+    <string name="feasibility_previous_crash">Lần kiểm tra trước kết thúc đột ngột. Có thể máy không cho chạy mã vừa sinh ra. Bạn có thể thử lại.</string>
+    <string name="feasibility_verdict_title">Kết luận sơ bộ</string>
+    <string name="verdict_blocked">Có trở ngại</string>
+    <string name="verdict_inconclusive">Chưa kết luận</string>
+    <string name="verdict_no_blocker">Chưa thấy trở ngại</string>
+    <string name="feasibility_verdict_blocked_body">Ít nhất một điều kiện cơ bản không đạt trên máy này. Xem chi tiết bên dưới.</string>
+    <string name="feasibility_verdict_inconclusive_body">Chưa có điều kiện nào không đạt, nhưng còn mục chưa đo được.</string>
+    <string name="feasibility_verdict_no_blocker_body">Cả ba điều kiện phần cứng và hệ điều hành đều đạt. Điều này chưa chứng minh bộ dịch hay game chạy được. Vẫn cần thử một bộ dịch thật.</string>
+    <string name="feasibility_checks_title">Ba điều kiện</string>
+    <string name="check_exec_memory">Bộ nhớ thực thi (JIT)</string>
+    <string name="check_address_space">Dải địa chỉ ảo</string>
+    <string name="check_ram_reference">RAM so với mức tham chiếu PC</string>
+    <string name="feasibility_exec_ok">Chạy được mã vừa sinh ra, trả về %1$d.</string>
+    <string name="feasibility_exec_mmap_failed">Không cấp được vùng nhớ ghi (lỗi %1$d).</string>
+    <string name="feasibility_exec_mprotect_failed">Không đổi được vùng nhớ sang thực thi (lỗi %1$d).</string>
+    <string name="feasibility_exec_wrong_result">Mã đã chạy nhưng trả về giá trị sai (%1$d).</string>
+    <string name="feasibility_exec_unsupported">Bài thử chỉ chạy được trên ARM64.</string>
+    <string name="feasibility_exec_rwx">Cấp thẳng vùng đọc-ghi-thực thi</string>
+    <string name="feasibility_address_detail">Đặt trước được tối đa %1$d GiB. Yêu cầu nghiên cứu: từ %2$d GiB.</string>
+    <string name="feasibility_ram_detail">RAM vật lý %1$s, mức tham chiếu %2$s (bằng %3$s lần). Swap và zram không tính.</string>
+    <string name="feasibility_ram_reference_note">Mức tham chiếu lấy từ changelog VODKA (đỉnh khoảng 18 đến 22 GiB trên PC), chưa kiểm chứng.</string>
+    <string name="feasibility_address_title">Đặt trước địa chỉ ảo</string>
+    <string name="feasibility_address_limit">Giới hạn RLIMIT_AS</string>
+    <string name="feasibility_unlimited">Không giới hạn</string>
+    <string name="feasibility_reference_title">Số tham khảo</string>
+    <string name="feasibility_memcpy">Tốc độ sao chép bộ nhớ</string>
+    <string name="feasibility_memcpy_value">%1$s MiB/s</string>
+    <string name="feasibility_scalar">Vòng lặp số nguyên</string>
+    <string name="feasibility_scalar_value">%1$s triệu vòng/giây</string>
+    <string name="feasibility_scalar_time">Thời gian chạy vòng lặp</string>
+    <string name="feasibility_scalar_time_value">%1$s ms</string>
+    <string name="feasibility_reference_note">Đây là số đo thô của một bài thử ngắn, một luồng. Không phải điểm chuẩn và không dự đoán FPS.</string>
+    <string name="feasibility_meta_title">Thông tin lần chạy</string>
+    <string name="feasibility_arch">Kiến trúc</string>
+    <string name="feasibility_notice_text">Kết quả chỉ cho biết máy có bị chặn ngay ở phần cứng hay hệ điều hành hay không. Đây không phải kết quả thử game.</string>
+    <string name="feasibility_share_subject">Kết quả kiểm tra khả thi VODKA-ANDROID</string>
 </resources>

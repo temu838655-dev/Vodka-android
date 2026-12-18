@@ -34,12 +34,15 @@ import androidx.navigation.compose.rememberNavController
 import com.vodka.android.R
 import com.vodka.android.core.hwprobe.HardwareViewModel
 import com.vodka.android.core.model.UiState
+import com.vodka.android.core.report.rememberFeasibilityActions
 import com.vodka.android.core.report.rememberReportActions
 import com.vodka.android.core.theme.VodkaColors
 import com.vodka.android.feature.compat.CompatScreen
 import com.vodka.android.feature.cpu.CpuTranslatorScreen
 import com.vodka.android.feature.dashboard.DashboardScreen
 import com.vodka.android.feature.device.DeviceScreen
+import com.vodka.android.feature.feasibility.FeasibilityScreen
+import com.vodka.android.feature.feasibility.FeasibilityViewModel
 import com.vodka.android.feature.gpu.GpuScreen
 import com.vodka.android.feature.library.LibraryScreen
 import com.vodka.android.feature.logs.LogsScreen
@@ -63,9 +66,14 @@ private val tabSpecs = listOf(
 )
 
 @Composable
-fun VodkaApp(hardwareViewModel: HardwareViewModel = viewModel()) {
+fun VodkaApp(
+    hardwareViewModel: HardwareViewModel = viewModel(),
+    feasibilityViewModel: FeasibilityViewModel = viewModel(),
+) {
     val navController = rememberNavController()
     val state by hardwareViewModel.state.collectAsStateWithLifecycle()
+    val feasibilityState by feasibilityViewModel.state.collectAsStateWithLifecycle()
+    val feasibilityActions = rememberFeasibilityActions((feasibilityState as? UiState.Success)?.data)
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
 
@@ -134,7 +142,20 @@ fun VodkaApp(hardwareViewModel: HardwareViewModel = viewModel()) {
                 VulkanScreen(state = state, onRetry = retry, onProbeAgain = probeAgain, onBack = goBack)
             }
             composable(Route.CpuTranslator.path) {
-                CpuTranslatorScreen(state = state, onRetry = retry, onBack = goBack)
+                CpuTranslatorScreen(
+                    state = state,
+                    onRetry = retry,
+                    onOpenFeasibility = { navController.navigateTo(Route.Feasibility) },
+                    onBack = goBack,
+                )
+            }
+            composable(Route.Feasibility.path) {
+                FeasibilityScreen(
+                    state = feasibilityState,
+                    actions = feasibilityActions,
+                    onRun = { feasibilityViewModel.run() },
+                    onBack = goBack,
+                )
             }
             composable(Route.Runtime.path) {
                 RuntimeScreen(

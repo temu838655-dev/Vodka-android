@@ -272,6 +272,7 @@ private val tools = listOf(
     Tool(Route.Gpu, R.string.screen_gpu, R.string.tool_gpu_desc, true),
     Tool(Route.Vulkan, R.string.screen_vulkan, R.string.tool_vulkan_desc, true),
     Tool(Route.Compat, R.string.nav_compat, R.string.tool_compat_desc, true),
+    Tool(Route.Feasibility, R.string.screen_feasibility, R.string.tool_feasibility_desc, true),
     Tool(Route.CpuTranslator, R.string.screen_cpu, R.string.tool_cpu_desc, false),
     Tool(Route.Runtime, R.string.screen_runtime, R.string.tool_runtime_desc, false),
     Tool(Route.Library, R.string.nav_library, R.string.tool_library_desc, true),
