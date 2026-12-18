@@ -35,6 +35,12 @@ object VendorNames {
 object CpuNames {
     private const val IMPLEMENTER_ARM = 0x41
 
+    /** ARM in-order cores: Cortex-A53, A35, A55, A510, A520. Unknown parts return false. */
+    private val IN_ORDER_PARTS = setOf(0xd03, 0xd04, 0xd05, 0xd46, 0xd80)
+
+    fun isInOrder(implementer: Int?, part: Int?): Boolean =
+        implementer == IMPLEMENTER_ARM && part != null && part in IN_ORDER_PARTS
+
     /** Only ARM Ltd. part numbers that are well documented; anything else returns null. */
     fun lookup(implementer: Int?, part: Int?): String? {
         if (implementer != IMPLEMENTER_ARM || part == null) return null

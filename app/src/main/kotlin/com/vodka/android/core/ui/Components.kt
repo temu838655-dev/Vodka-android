@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -209,6 +210,8 @@ fun InfoNote(
     }
 }
 
+private val ButtonPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp)
+
 @Composable
 fun VodkaButton(
     text: String,
@@ -220,12 +223,24 @@ fun VodkaButton(
     val shape = RoundedCornerShape(14.dp)
     val buttonModifier = modifier.heightIn(min = 48.dp)
     if (primary) {
-        Button(onClick = onClick, modifier = buttonModifier, enabled = enabled, shape = shape) {
-            Text(text = text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Button(
+            onClick = onClick,
+            modifier = buttonModifier,
+            enabled = enabled,
+            shape = shape,
+            contentPadding = ButtonPadding,
+        ) {
+            Text(text = text, maxLines = 2, textAlign = TextAlign.Center)
         }
     } else {
-        OutlinedButton(onClick = onClick, modifier = buttonModifier, enabled = enabled, shape = shape) {
-            Text(text = text, maxLines = 1, overflow = TextOverflow.Ellipsis, color = VodkaColors.TextPrimary)
+        OutlinedButton(
+            onClick = onClick,
+            modifier = buttonModifier,
+            enabled = enabled,
+            shape = shape,
+            contentPadding = ButtonPadding,
+        ) {
+            Text(text = text, maxLines = 2, textAlign = TextAlign.Center, color = VodkaColors.TextPrimary)
         }
     }
 }

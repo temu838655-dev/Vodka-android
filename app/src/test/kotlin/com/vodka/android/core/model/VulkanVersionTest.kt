@@ -59,4 +59,13 @@ class VulkanVersionTest {
         assertNull(CpuNames.lookup(null, 0xd05))
         assertNull(CpuNames.lookup(0x41, null))
     }
+
+    @Test
+    fun cpuNames_inOrderOnlyForKnownLittleCores() {
+        assertTrue(CpuNames.isInOrder(0x41, 0xd03))
+        assertTrue(CpuNames.isInOrder(0x41, 0xd05))
+        assertFalse(CpuNames.isInOrder(0x41, 0xd0b))
+        assertFalse(CpuNames.isInOrder(0x51, 0xd03))
+        assertFalse(CpuNames.isInOrder(null, null))
+    }
 }

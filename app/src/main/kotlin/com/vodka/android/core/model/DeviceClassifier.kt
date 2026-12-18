@@ -124,6 +124,7 @@ object DeviceClassifier {
     internal fun cpuLevel(cpu: CpuReport): FactorLevel {
         if (!cpu.supportsArm64) return FactorLevel.LOW
         if (cpu.logicalCores < Thresholds.CPU_MIN_CORES) return FactorLevel.LOW
+        if (hasOnlyInOrderCores(cpu)) return FactorLevel.LOW
         val maxKHz = cpu.maxFreqKHz
         if (maxKHz != null && maxKHz < Thresholds.CPU_LOW_MAX_KHZ) return FactorLevel.LOW
         if (cpu.logicalCores >= Thresholds.CPU_HIGH_CORES && maxKHz != null && maxKHz >= Thresholds.CPU_HIGH_MIN_KHZ) {
@@ -131,6 +132,10 @@ object DeviceClassifier {
         }
         return FactorLevel.MID
     }
+
+    /** True only when every core is identified and every one is an in-order ARM core. */
+    internal fun hasOnlyInOrderCores(cpu: CpuReport): Boolean =
+        cpu.cores.isNotEmpty() && cpu.cores.all { CpuNames.isInOrder(it.implementer, it.part) }
 
     internal fun ramLevel(memory: MemoryReport): FactorLevel = when {
         memory.totalBytes >= Thresholds.RAM_HIGH_BYTES -> FactorLevel.HIGH

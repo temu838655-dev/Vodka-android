@@ -294,7 +294,7 @@
     <string name="compat_threshold_cpu_min">Nhân CPU tối thiểu</string>
     <string name="compat_threshold_cpu_high">Nhân CPU mức cao</string>
     <string name="compat_threshold_ram_min">RAM tối thiểu của ứng dụng</string>
-    <string name="compat_thresholds_note">Các ngưỡng này do ứng dụng tự đặt để nghiên cứu, chưa được hiệu chỉnh bằng thử nghiệm trò chơi thật. Bậc thiết bị lấy mức thấp nhất trong các tiêu chí đã đo.</string>
+    <string name="compat_thresholds_note">Các ngưỡng này do ứng dụng tự đặt để nghiên cứu, chưa được hiệu chỉnh bằng thử nghiệm trò chơi thật. Bậc thiết bị lấy mức thấp nhất trong các tiêu chí đã đo. Nếu mọi nhân CPU đều là nhân in-order (như Cortex-A53, A55), CPU bị xếp mức thấp vì không có nhân hiệu năng cao.</string>
     <string name="compat_games_title">Trò chơi đã kiểm thử</string>
     <string name="compat_games_body">Chưa có trò chơi nào được kiểm thử. Ứng dụng không tuyên bố tương thích với bất kỳ trò chơi nào, kể cả khi thiết bị đạt yêu cầu phần cứng.</string>
 

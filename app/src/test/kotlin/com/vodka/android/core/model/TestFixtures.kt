@@ -8,13 +8,15 @@ internal fun fixtureCpu(
     cores: Int = 8,
     maxFreqKHz: Long? = 3_000_000L,
     features: List<String> = listOf("fp", "asimd", "aes", "crc32"),
+    implementer: Int? = null,
+    part: Int? = null,
 ): CpuReport = CpuReport(
     supportedAbis = abis,
     primaryAbi = abis.firstOrNull().orEmpty(),
     appProcessIs64Bit = true,
     logicalCores = cores,
     pageSizeBytes = 4096L,
-    cores = (0 until cores).map { CpuCore(index = it, maxFreqKHz = maxFreqKHz) },
+    cores = (0 until cores).map { CpuCore(index = it, implementer = implementer, part = part, maxFreqKHz = maxFreqKHz) },
     features = features,
 )
 

@@ -157,6 +157,31 @@ class DeviceClassifierTest {
     }
 
     @Test
+    fun allInOrderCores_areLow_evenWithEightCoresAndHighClock() {
+        val cpu = fixtureCpu(cores = 8, maxFreqKHz = 2_300_000L, implementer = 0x41, part = 0xd03)
+        assertTrue(DeviceClassifier.hasOnlyInOrderCores(cpu))
+        assertEquals(FactorLevel.LOW, DeviceClassifier.cpuLevel(cpu))
+    }
+
+    @Test
+    fun anOutOfOrderCore_keepsTheCpuOutOfLow() {
+        val little = CpuCore(index = 0, implementer = 0x41, part = 0xd05, maxFreqKHz = 2_000_000L)
+        val big = CpuCore(index = 1, implementer = 0x41, part = 0xd0b, maxFreqKHz = 2_800_000L)
+        val cpu = fixtureCpu(cores = 8, maxFreqKHz = null).copy(
+            cores = List(6) { little.copy(index = it) } + List(2) { big.copy(index = 6 + it) },
+        )
+        assertFalse(DeviceClassifier.hasOnlyInOrderCores(cpu))
+        assertEquals(FactorLevel.HIGH, DeviceClassifier.cpuLevel(cpu))
+    }
+
+    @Test
+    fun unidentifiedCores_areNotTreatedAsInOrder() {
+        val cpu = fixtureCpu(cores = 8, maxFreqKHz = 3_000_000L)
+        assertFalse(DeviceClassifier.hasOnlyInOrderCores(cpu))
+        assertEquals(FactorLevel.HIGH, DeviceClassifier.cpuLevel(cpu))
+    }
+
+    @Test
     fun hiddenCpuFrequency_neverReachesHigh() {
         assertEquals(FactorLevel.MID, DeviceClassifier.cpuLevel(fixtureCpu(cores = 8, maxFreqKHz = null)))
     }
